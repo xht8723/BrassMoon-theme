@@ -1,20 +1,34 @@
 # BrassMoon-theme
 
-BrassMoon is a lunar theme collection for Arch Linux and Xfce. The boot menu uses an orbital countdown, Plymouth animates a moon against black, and the login screen and desktop share contour lines drawn from elevation data around Tycho Crater. The desktop leaves the terrain visible behind brass-edged controls and a small instrument panel.
+BrassMoon brings the same lunar instrument design to GRUB, Plymouth, LightDM and the Xfce desktop. The gold lines on the wallpaper trace real elevation contours around the central peak of Tycho Crater. That same peak becomes the target on the sign-in screen. The theme was built on a Surface Pro 3 running Arch Linux. Look for **Apogee** in theme pickers.
 
-![Frame from the shipped desktop wallpaper, with Tycho’s contours, survey markers and corner marks](docs/tycho-wallpaper.webp)
+[Showcase](#showcase) · [Install the desktop](#install-the-desktop) · [Choose components](#choose-components) · [Boot, login and lock screen](#boot-login-and-lock-screen) · [Customize the artwork](#customize-the-artwork) · [License](#license)
 
-**BrassMoon** is the theme collection, and **BrassMoon-theme** is its source repository. **Apogee** is the name to select in most theme pickers. Each component can be installed for the part of the system you want to theme.
+## Showcase
 
-[Install the desktop](#install-the-desktop) · [Choose components](#choose-components) · [Boot and login](#boot-login-and-lock-screen) · [Customize the artwork](#customize-the-artwork) · [License](#license)
+[![Animated excerpts of the orbital boot menu, lunar splash, LightDM sign-in and Tycho desktop. Select to open the full video.](docs/showcase/brassmoon-preview.gif)](docs/showcase/brassmoon-tour.mp4)
 
-## Try the artwork
+**[Watch the 20-second tour (MP4)](docs/showcase/brassmoon-tour.mp4)** · 1080 × 720 · silent. The chapters start at **0:00** for GRUB, **0:03** for Plymouth, **0:08** for LightDM and **0:14** for the desktop.
 
-From a checkout, play the actual desktop loop with `mpv --no-audio wallpaper/apogee-tycho.mp4`. Press **q** to close it. The desktop loop is 32 seconds of H.264 at 2160 × 1440 and 30 fps. The greeter uses a separate 28.8-second VP8 WebM at the same resolution and frame rate. Its baked markers line up with the live login panel. The locker reads that same WebM from the installed greeter.
+| GRUB boot menu | Plymouth boot splash |
+| --- | --- |
+| [![The gold orbital countdown beside Arch Linux, Arch Linux LTS and UEFI Settings](docs/showcase/grub.webp)](docs/showcase/grub.webp) | [![A crescent moon with an orbiting marker, phase scale and progress bar](docs/showcase/plymouth.webp)](docs/showcase/plymouth.webp) |
+| The countdown arc recedes around the moon. A brass arrow marks the selected boot entry. | The moon changes phase as the satellite travels along its orbit. The progress bar advances independently. |
 
-For editable versions of both videos, open the [wallpaper SVG](artwork/video/wallpaper.svg) or the [greeter background SVG](artwork/video/greeter.svg). Both include the paths and textures. You can export an edited scene to PNG, MP4 or WebM, or rebuild the greeter using its original WebKit/Cairo drawing passes. [Conversion guide](artwork/video/README.md)
+| LightDM sign-in | Xfce desktop |
+| --- | --- |
+| [![Contour map with the account and password panel above the Tycho Central Peak reticle](docs/showcase/greeter.webp)](docs/showcase/greeter.webp) | [![The Xfce desktop with its telemetry rings at upper left, top panel and icon dock](docs/showcase/desktop.webp)](docs/showcase/desktop.webp) |
+| The opening scan finds the summit and unfolds the login panel above it. The matching Xfce locker shares the terrain movie. | The wallpaper keeps the pulse and moving reticle. The telemetry rings leave the center of the map clear. |
 
-For an interactive look at the original design, open `artwork/tycho-site/index.html` locally in a browser. It runs offline and simulates a sign-in with a placeholder key field. The packaged greeter authenticates through LightDM.
+The boot scenes were rendered from the packaged GRUB graphics and Plymouth sprites with sample boot progress. The sign-in preview uses a sample account. The desktop shows the packaged Xfce panels and telemetry widget with example readings.
+
+### Full-length animations
+
+Both originals run at **2160 × 1440 and 30 fps**. The 32-second desktop loop contains the wallpaper by itself. The 28.8-second greeter movie contains the scan and terrain underneath the live sign-in controls.
+
+[Desktop wallpaper (MP4)](wallpaper/apogee-tycho.mp4) · [Wallpaper still](docs/tycho-wallpaper.webp) · [Greeter and locker background (WebM)](greeter/apogee/assets/terrain/tycho-30.webm)
+
+To change the contours, colors or timing, edit one of the standalone SVGs and export it to PNG, MP4 or WebM. You can also open the original Tycho site locally to explore the interactive design. [Wallpaper SVG](artwork/video/wallpaper.svg) · [Greeter SVG](artwork/video/greeter.svg) · [Conversion guide](artwork/video/README.md) · [Original Tycho site](artwork/tycho-site/index.html)
 
 ## Install the desktop
 
@@ -44,7 +58,9 @@ The reference machine is a Surface Pro 3 with 4 GB RAM, Intel HD Graphics 4400 a
 
 This gives an existing desktop the themed controls, icons, window frames and application menu. To reproduce the panel geometry too, use the optional preset. It contains the **44 px top panel**, **70 px dock** and their launchers. Back up the current panel configuration before importing it. [Panel setup and backup locations](docs/DESKTOP.md#gtk-icons-and-panels)
 
-![BrassMoon desktop icon designs](icons/Apogee/preview.png)
+| Xfce Settings Manager | Application icons |
+| --- | --- |
+| [![Settings Manager with the graphite GTK controls, brass focus outline and matching Xfwm title bar](docs/showcase/settings.webp)](docs/showcase/settings.webp) | [![A selection of the BrassMoon graphite and brass application icons](icons/Apogee/preview.png)](icons/Apogee/preview.png) |
 
 ## Choose components
 
@@ -82,7 +98,13 @@ The widget draws live readings over a cached overlay. It updates once per second
 
 ### Keyboard, input method and power controls
 
-In **Fcitx 5 → Classic User Interface**, select **apogee** for the light and dark themes. The Fcitx-only wrapper supplies the matching tray artwork. In **Onboard Preferences**, select the **Apogee Compact** layout and **Apogee** theme. On the Surface, the keyboard fills the bottom 40% of the display. Set the geometry for your own screen and enable **Start minimized** if you want the tray at sign-in. [Fcitx setup](docs/DESKTOP.md#fcitx-5) · [Onboard setup](docs/DESKTOP.md#onboard)
+**Onboard.** Select **Apogee Compact** for the layout and **Apogee** for the theme in Onboard Preferences. On the Surface, the keyboard fills the bottom 40% of the display. Adjust the geometry for your screen and enable **Start minimized** to keep the keyboard in the tray at sign-in. [Onboard setup](docs/DESKTOP.md#onboard)
+
+[![Onboard’s graphite landscape keyboard with brass accents, a move handle and an Apogee modifier key](docs/showcase/onboard.webp)](docs/showcase/onboard.webp)
+
+**Fcitx 5.** In **Classic User Interface**, select **apogee** for both light and dark themes. The first Pinyin candidate is highlighted in brass. Here, typing `yueliang` offers 月亮 (“moon”). The Fcitx wrapper supplies the matching tray artwork. [Fcitx setup](docs/DESKTOP.md#fcitx-5)
+
+[![Fcitx Pinyin candidate window below a text field, with 月亮 selected](docs/showcase/fcitx5.webp)](docs/showcase/fcitx5.webp)
 
 The optional desktop power-menu extension adds a **Lock** action. A separate helper locks the session after 20 minutes idle or when the display enters the **Off** state. Xfce Power Manager controls dimming, display sleep and system suspend. Enable these integrations independently to suit your own idle policy. [Power menu and the reference battery/AC settings](docs/DESKTOP.md#optional-desktop-power-controls)
 
