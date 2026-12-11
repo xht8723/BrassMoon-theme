@@ -1,0 +1,32 @@
+pkgname=apogee-session
+pkgver=1.0
+pkgrel=6
+pkgdesc='Apogee LightDM power controls and Xfce native-PAM lock screen'
+arch=(x86_64)
+license=('GPL-2.0-or-later')
+depends=(brassmoon-greeter xfce4-screensaver lightdm-webkit2-greeter webkit2gtk-4.1 gtk3 fontconfig json-glib systemd-libs libxss python)
+makedepends=(meson ninja glib2-devel)
+options=(!debug !lto)
+install=apogee-session.install
+source=('https://archive.xfce.org/src/apps/xfce4-screensaver/4.20/xfce4-screensaver-4.20.2.tar.xz' 'apogee-overlay.tar.gz')
+sha256sums=('5032f60a31df5e50a80512e301b595be5ea6a6bd762cdd95cacc24cbd29a01d7' '8014e10e42699b9f3db4bf8e5a83fcad660c54a2ce9ceb838144137cd0b75114')
+prepare() {
+    cd "$srcdir"
+    python integrate.py
+    cp art.c art.h power.c power.h keyboard.c xfce4-screensaver-4.20.2/src/
+}
+build() {
+    cd "$srcdir"
+    meson setup build xfce4-screensaver-4.20.2 --prefix=/usr --libexecdir=lib -Ddocs=disabled -Dwayland=disabled -Dauthentication-scheme=pam -Dsession-manager=systemd -Dx11=enabled
+    ninja -C build -j2 src/xfce4-screensaver src/xfce4-screensaver-dialog
+    cc $CFLAGS -fPIC -shared $LDFLAGS -Wl,-z,relro,-z,now,-z,defs greeter-module.c power.c -o greeter-power.so $(pkg-config --cflags --libs gtk+-3.0 webkit2gtk-4.1 gio-unix-2.0 libsystemd x11 xext xscrnsaver)
+}
+package() {
+    cd "$srcdir"
+    cp -R --preserve=mode,timestamps runtime/. "$pkgdir/"
+    install -m755 greeter-power.so build/src/xfce4-screensaver build/src/xfce4-screensaver-dialog "$pkgdir/usr/lib/apogee-session/"
+    local docs="$pkgdir/usr/share/doc/apogee-session"
+    install -Dm644 "$startdir/PKGBUILD" "$docs/PKGBUILD"
+    install -m644 "$startdir/apogee-overlay.tar.gz" "$startdir/apogee-session.install" "$docs/"
+}
+

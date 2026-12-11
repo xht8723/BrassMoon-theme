@@ -1,0 +1,214 @@
+#!/usr/bin/python
+"""Start the video under the Xfce-managed desktop when its icon adapter is ready."""
+
+import contextlib
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import socket
+import subprocess
+import sys
+import time
+
+SUPPORT = Path('/usr/lib/brassmoon-wallpaper')
+sys.path.insert(0, str(SUPPORT))
+from gi.repository import GLib, GLibUnix
+from visibility import FD_EVENTS, Visibility
+
+VIDEO = Path('/usr/share/backgrounds/brassmoon/apogee-tycho.mp4')
+ADAPTER = '_APOGEE_XFDESKTOP_ADAPTER'
+WALLPAPER = '_APOGEE_WALLPAPER_WINDOW'
+
+
+def xprop(*args):
+    return subprocess.run(['/usr/bin/xprop', *args], capture_output=True, text=True, timeout=2)
+
+
+def desktop_state():
+    clients = xprop('-root', '_NET_CLIENT_LIST').stdout
+    for window in re.findall(r'0x[0-9a-fA-F]+', clients):
+        properties = xprop('-id', window, 'WM_CLASS', '_NET_WM_WINDOW_TYPE', ADAPTER).stdout
+        if '"Xfdesktop"' in properties and '_NET_WM_WINDOW_TYPE_DESKTOP' in properties:
+            state = re.search(rf'^{ADAPTER}\(CARDINAL\) = ([12])$', properties, re.M)
+            if state:
+                return int(state[1])
+    return None
+
+
+def pause(session_fd, timeout, player_fd=None, visibility=None):
+    """Wait for a deadline or process exit without polling during playback."""
+    loop = GLib.MainLoop()
+    ready = set()
+    sources = []
+    def wake(fd, *_):
+        ready.add(fd)
+        loop.quit()
+        return GLib.SOURCE_CONTINUE
+    def timeout_reached():
+        loop.quit()
+        return GLib.SOURCE_CONTINUE
+    try:
+        for fd in (session_fd, player_fd):
+            if fd is not None:
+                sources.append(GLibUnix.fd_add_full(GLib.PRIORITY_DEFAULT, fd, FD_EVENTS, wake, None))
+        if timeout is not None:
+            sources.append(GLib.timeout_add(max(1, round(timeout * 1000)), timeout_reached))
+        if visibility is not None:
+            visibility.changed = loop.quit
+        loop.run()
+    finally:
+        for source in sources: GLib.source_remove(source)
+        if visibility is not None: visibility.changed = None
+    if session_fd in ready: raise SystemExit(0)
+    if player_fd in ready: raise RuntimeError('Wallpaper player exited')
+
+
+def wait_for_desktop(session_fd):
+    interval = 0.15
+    while not desktop_state():
+        pause(session_fd, interval)
+        interval = min(interval * 2, 3)
+
+
+def presented_frame(control):
+    with socket.socket(socket.AF_UNIX) as connection:
+        connection.settimeout(3)
+        try:
+            connection.connect(str(control))
+        except (FileNotFoundError, ConnectionRefusedError):
+            return None
+        with connection.makefile('rwb') as stream:
+            for index, prop in enumerate(('wid', 'vo-configured', 'time-pos'), 1):
+                stream.write(json.dumps({'command': ['get_property', prop], 'request_id': index}).encode() + b'\n')
+            stream.flush()
+            values = {}
+            for line in stream:
+                reply = json.loads(line)
+                if 'request_id' in reply:
+                    values[reply['request_id']] = reply.get('data')
+                if len(values) == 3:
+                    if values.get(2) and (values.get(3) or 0) > .1:
+                        return values.get(1)
+                    break
+    return None
+
+
+def restore_desktop():
+    # Removing the video marker makes the adapter draw the normal Xfce backdrop.
+    with contextlib.suppress(OSError, subprocess.TimeoutExpired):
+        xprop('-root', '-remove', WALLPAPER)
+
+
+def apply_pause(control, paused):
+    with socket.socket(socket.AF_UNIX) as connection:
+        connection.settimeout(3)
+        connection.connect(str(control))
+        with connection.makefile('rwb') as stream:
+            stream.write(json.dumps({'command':['set_property','pause',paused],'request_id':1}).encode()+b'\n')
+            stream.flush()
+            for line in stream:
+                reply = json.loads(line)
+                if reply.get('request_id') == 1:
+                    if reply.get('error') == 'success': return
+                    break
+            raise RuntimeError('mpv did not acknowledge pause')
+
+def play(session_fd, control, visibility):
+    control.unlink(missing_ok=True)
+    player = subprocess.Popen([
+        str(SUPPORT / 'xwinwrap-underlay'), '-fs', '-ov', '-ni', '-sub', 'MPV_WID', '--',
+        '/usr/bin/mpv', '--no-config', '--wid=MPV_WID', '--vo=gpu', '--gpu-context=x11egl',
+        '--hwdec=vaapi', '--loop-file=inf', '--framedrop=vo', '--no-audio', '--no-osc',
+        '--osd-level=0', '--stop-screensaver=no', '--quiet', f'--input-ipc-server={control}',
+        str(VIDEO),
+    ], start_new_session=True)
+    try:
+        with os.fdopen(os.pidfd_open(player.pid), 'rb', buffering=0) as child:
+            deadline = time.monotonic() + 30
+            while True:
+                if visibility.reasons: return
+                try:
+                    window = presented_frame(control)
+                except (TimeoutError, ConnectionResetError, BrokenPipeError):
+                    window = None
+                if window:
+                    break
+                if time.monotonic() >= deadline:
+                    raise RuntimeError('Wallpaper player did not present a frame')
+                pause(session_fd, .2, child.fileno())
+            xprop('-root', '-f', WALLPAPER, '32c', '-set', WALLPAPER, str(window)).check_returncode()
+            deadline = time.monotonic() + 5
+            while desktop_state() != 2:
+                if visibility.reasons: return
+                if time.monotonic() >= deadline:
+                    raise RuntimeError('Desktop did not acknowledge the video')
+                pause(session_fd, .2, child.fileno())
+            paused = False
+            while True:
+                hidden = bool(visibility.reasons)
+                if hidden != paused:
+                    apply_pause(control, hidden)
+                    paused = hidden
+                pause(session_fd, None, child.fileno(), visibility)
+    finally:
+        restore_desktop()
+        # Stop only this attempt's wrapper and player (including any orphan).
+        with contextlib.suppress(ProcessLookupError):
+            os.killpg(player.pid, signal.SIGTERM)
+        try:
+            player.wait(timeout=3)
+        except subprocess.TimeoutExpired:
+            with contextlib.suppress(ProcessLookupError):
+                os.killpg(player.pid, signal.SIGKILL)
+            player.wait()
+        control.unlink(missing_ok=True)
+
+
+def main():
+    runtime = Path(os.environ['XDG_RUNTIME_DIR'])
+    with (runtime / 'apogee-wallpaper.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return
+        # Follow the manager on this session bus, also when a second X session exists.
+        response = subprocess.check_output([
+            '/usr/bin/gdbus', 'call', '--session', '--dest', 'org.freedesktop.DBus',
+            '--object-path', '/org/freedesktop/DBus', '--method',
+            'org.freedesktop.DBus.GetConnectionUnixProcessID', 'org.xfce.SessionManager',
+        ], text=True)
+        match = re.fullmatch(r'\(uint32 (\d+),\)\s*', response)
+        if not match:
+            raise RuntimeError('Could not identify the Xfce session manager')
+        with os.fdopen(os.pidfd_open(int(match[1])), 'rb', buffering=0) as session:
+            visible = Visibility(int(match[1]))
+            restore_desktop()
+            retry = 2
+            while True:
+                started = time.monotonic()
+                try:
+                    wait_for_desktop(session.fileno())
+                    while visible.reasons:
+                        pause(session.fileno(), None, visibility=visible)
+                    started = time.monotonic()
+                    play(session.fileno(), runtime / 'apogee-wallpaper.sock', visible)
+                    continue
+                except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
+                    if time.monotonic() - started > 60:
+                        retry = 2
+                    print(f'Apogee wallpaper: {error}; retrying in {retry}s', file=sys.stderr, flush=True)
+                pause(session.fileno(), retry)
+                retry = min(retry * 2, 30)
+
+
+def stop(_signum, _frame):
+    raise SystemExit(0)
+
+
+if __name__ == '__main__':
+    for sig in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT):
+        signal.signal(sig, stop)
+    main()

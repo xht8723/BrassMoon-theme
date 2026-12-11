@@ -1,0 +1,72 @@
+{
+  "viewBox": [
+    0,
+    0,
+    430,
+    265
+  ],
+  "background": "transparent in production; black in reference",
+  "outer_origin": [
+    35,
+    35
+  ],
+  "ring_center": [
+    112,
+    168
+  ],
+  "metrics_inner_to_outer": [
+    {
+      "name": "CPU",
+      "value": 22,
+      "color": "#E7CB90",
+      "radius": 32
+    },
+    {
+      "name": "RAM",
+      "value": 36,
+      "color": "#B99A59",
+      "radius": 44
+    },
+    {
+      "name": "SSD",
+      "value": 18,
+      "color": "#958567",
+      "radius": 56
+    },
+    {
+      "name": "BAT",
+      "value": 87,
+      "color": "#776343",
+      "radius": 68
+    }
+  ],
+  "ring_width": 3.5,
+  "ring_track": "#242424",
+  "ring_start_degrees": -90,
+  "ring_direction": "clockwise",
+  "outer_dashed_ring": {
+    "radius": 77,
+    "stroke": "#393939",
+    "width": 0.7,
+    "dash": [
+      1,
+      5
+    ]
+  },
+  "legend": {
+    "x": 220,
+    "value_x": 350,
+    "baselines": [
+      107,
+      137,
+      167,
+      197
+    ],
+    "temperature_baseline": 234,
+    "divider_y": 213
+  },
+  "font": "JetBrains Mono, fallback monospace",
+  "reference_temperature_c": 48,
+  "refresh_seconds": 1,
+  "values_are_demo": true
+}

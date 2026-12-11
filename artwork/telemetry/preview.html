@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apogee telemetry preview</title><style>body{background:#101010;color:#ddd;font:14px monospace;margin:32px auto;max-width:680px;padding:0 16px}svg{width:100%;height:auto;display:block}section{display:grid;grid-template-columns:70px 1fr 60px;gap:12px;align-items:center;margin:20px 0}input{accent-color:#b99a59}small{color:#aaa}h1{font-size:16px;letter-spacing:2px;font-weight:normal}</style><h1>APOGEE / TELEMETRY PREVIEW</h1><svg xmlns="http://www.w3.org/2000/svg" width="430" height="265" viewBox="0 0 430 265" role="img" aria-label="Apogee concentric telemetry widget, illustrative readings">
+<rect width="430" height="265" fill="#000000"/>
+<g transform="translate(35 35)" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">
+<text font-size="15" letter-spacing="4.5" fill="#d0d0d0">APOGEE</text>
+<text y="18" font-size="7" fill="#8e7850" letter-spacing="1.6">ARCH / X86_64</text>
+<path d="M0 31H315" stroke="#665436" stroke-width=".8"/>
+<g transform="translate(77 133)" fill="none">
+<circle r="68" stroke="#242424" stroke-width="3.5"/><circle id="ring-bat" r="68" stroke="#776343" stroke-width="3.5" stroke-dasharray="371.71324277 427.25660089" transform="rotate(-90)"/>
+<circle r="56" stroke="#242424" stroke-width="3.5"/><circle id="ring-ssd" r="56" stroke="#958567" stroke-width="3.5" stroke-dasharray="63.33450790 351.85837720" transform="rotate(-90)"/>
+<circle r="44" stroke="#242424" stroke-width="3.5"/><circle id="ring-ram" r="44" stroke="#B99A59" stroke-width="3.5" stroke-dasharray="99.52565527 276.46015352" transform="rotate(-90)"/>
+<circle r="32" stroke="#242424" stroke-width="3.5"/><circle id="ring-cpu" r="32" stroke="#E7CB90" stroke-width="3.5" stroke-dasharray="44.23362456 201.06192983" transform="rotate(-90)"/>
+<circle r="77" stroke="#393939" stroke-width=".7" stroke-dasharray="1 5"/>
+<path d="M-85 0H-80 M85 0H80 M0 -85V-80 M0 85V80" stroke="#777777" stroke-width=".8"/>
+<path d="M0 -9L9 0L0 9L-9 0Z" stroke="#b99a59" stroke-width=".9"/>
+<circle r="1.5" fill="#e7cb90"/>
+</g>
+<g transform="translate(185 72)"><rect y="-9" width="3" height="12" fill="#E7CB90"/><text x="12" font-size="10" fill="#999999" letter-spacing="1.5">CPU</text><text id="value-cpu" x="130" font-size="15" fill="#E7CB90" text-anchor="end">22%</text></g>
+<g transform="translate(185 102)"><rect y="-9" width="3" height="12" fill="#B99A59"/><text x="12" font-size="10" fill="#999999" letter-spacing="1.5">RAM</text><text id="value-ram" x="130" font-size="15" fill="#B99A59" text-anchor="end">36%</text></g>
+<g transform="translate(185 132)"><rect y="-9" width="3" height="12" fill="#958567"/><text x="12" font-size="10" fill="#999999" letter-spacing="1.5">SSD</text><text id="value-ssd" x="130" font-size="15" fill="#958567" text-anchor="end">18%</text></g>
+<g transform="translate(185 162)"><rect y="-9" width="3" height="12" fill="#776343"/><text x="12" font-size="10" fill="#999999" letter-spacing="1.5">BAT</text><text id="value-bat" x="130" font-size="15" fill="#776343" text-anchor="end">87%</text></g>
+<path d="M185 178H315" stroke="#343434" stroke-width=".6"/>
+<g transform="translate(185 199)"><path d="M3 -10V-2 A4 4 0 1 0 8 -2V-10 A2.5 2.5 0 0 0 3 -10Z" stroke="#8e7850" stroke-width=".9" fill="none"/><path d="M5.5 -7V2" stroke="#b99a59" stroke-width="1"/><text x="17" font-size="9" fill="#999999" letter-spacing="1">TEMP</text><text id="value-temp" x="130" font-size="13" text-anchor="end" fill="#b99a59">48°C</text></g></g>
+</svg>
+<small>Simulated readings, not local system measurements. Controls are for design testing only.</small><section id="controls"></section><script>const metrics=[['cpu',22,32],['ram',36,44],['ssd',18,56],['bat',87,68],['temp',48,0]];const controls=document.querySelector('#controls');for(const [name,value,r] of metrics){const label=document.createElement('label');label.textContent=name.toUpperCase();label.htmlFor='input-'+name;const input=document.createElement('input');input.id=label.htmlFor;input.type='range';input.min=0;input.max=name==='temp'?110:100;input.value=value;const out=document.createElement('output');function update(){const n=Number(input.value);const v=n+(name==='temp'?'°C':'%');out.textContent=v;document.querySelector('#value-'+name).textContent=v;if(r){const c=2*Math.PI*r;document.querySelector('#ring-'+name).setAttribute('stroke-dasharray',`${c*n/100} ${c}`);}}input.addEventListener('input',update);controls.append(label,input,out);update();}</script></html>

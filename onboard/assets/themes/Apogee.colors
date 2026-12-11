@@ -1,0 +1,269 @@
+<?xml version='1.0' encoding='utf-8'?>
+<color_scheme format="2.1" name="Apogee">
+  <window type="key-popup">
+    <color element="border" rgb="#b99a59" opacity="1.0" />
+  </window>
+  <layer>
+    <color element="background" rgb="#0c0d0c" opacity="1.0" />
+  </layer>
+  <layer>
+    <color element="background" rgb="#0c0d0c" opacity="1.0" />
+  </layer>
+  <layer>
+    <color element="background" rgb="#0c0d0c" opacity="1.0" />
+  </layer>
+  <key_group>
+    <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" active="true" locked="true" />
+    <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" active="true" locked="true" />
+    <color element="label" rgb="#10100e" opacity="1.0" pressed="true" active="true" locked="true" />
+    <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" active="true" locked="true" />
+    <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" active="true" />
+    <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" active="true" />
+    <color element="label" rgb="#10100e" opacity="1.0" pressed="true" active="true" />
+    <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" active="true" />
+    <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" locked="true" />
+    <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" locked="true" />
+    <color element="label" rgb="#10100e" opacity="1.0" pressed="true" locked="true" />
+    <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" locked="true" />
+    <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" />
+    <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" />
+    <color element="label" rgb="#10100e" opacity="1.0" pressed="true" />
+    <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" />
+    <color element="fill" rgb="#e7cb90" opacity="1.0" active="true" locked="true" />
+    <color element="stroke" rgb="#e7cb90" opacity="1.0" active="true" locked="true" />
+    <color element="label" rgb="#141414" opacity="1.0" active="true" locked="true" />
+    <color element="secondary-label" rgb="#343434" opacity="1.0" active="true" locked="true" />
+    <color element="fill" rgb="#e7cb90" opacity="1.0" locked="true" />
+    <color element="stroke" rgb="#e7cb90" opacity="1.0" locked="true" />
+    <color element="label" rgb="#141414" opacity="1.0" locked="true" />
+    <color element="secondary-label" rgb="#343434" opacity="1.0" locked="true" />
+    <color element="fill" rgb="#30291c" opacity="1.0" active="true" />
+    <color element="stroke" rgb="#e7cb90" opacity="1.0" active="true" />
+    <color element="label" rgb="#e7cb90" opacity="1.0" active="true" />
+    <color element="secondary-label" rgb="#e7cb90" opacity="1.0" active="true" />
+    <color element="fill" rgb="#201d17" opacity="1.0" prelight="true" />
+    <color element="stroke" rgb="#b99a59" opacity="1.0" prelight="true" />
+    <color element="label" rgb="#e7cb90" opacity="1.0" prelight="true" />
+    <color element="secondary-label" rgb="#d4c19a" opacity="1.0" prelight="true" />
+    <color element="fill" rgb="#30291c" opacity="1.0" scanned="true" />
+    <color element="stroke" rgb="#e7cb90" opacity="1.0" scanned="true" />
+    <color element="label" rgb="#e7cb90" opacity="1.0" scanned="true" />
+    <color element="secondary-label" rgb="#e7cb90" opacity="1.0" scanned="true" />
+    <color element="label" rgb="#706e64" opacity="1.0" insensitive="true" />
+    <color element="fill" rgb="#141414" opacity="1.0" />
+    <color element="stroke" rgb="#343434" opacity="1.0" />
+    <color element="label" rgb="#e3ded2" opacity="1.0" />
+    <color element="secondary-label" rgb="#a8a498" opacity="1.0" />
+    <color element="dwell-progress" rgb="#e7cb90" opacity="1.0" />
+    <key_group>RCTL LCTL RALT LALT CAPS TAB LFSH RTSH BKSP NMLK DELE LEFT RGHT UP DOWN HOME END PGUP PGDN hide move showclick quit settings<color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" active="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" active="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" active="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" active="true" />
+      <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" locked="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" locked="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" locked="true" />
+      <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" />
+      <color element="fill" rgb="#e7cb90" opacity="1.0" active="true" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" active="true" locked="true" />
+      <color element="label" rgb="#141414" opacity="1.0" active="true" locked="true" />
+      <color element="secondary-label" rgb="#343434" opacity="1.0" active="true" locked="true" />
+      <color element="fill" rgb="#e7cb90" opacity="1.0" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" locked="true" />
+      <color element="label" rgb="#141414" opacity="1.0" locked="true" />
+      <color element="secondary-label" rgb="#343434" opacity="1.0" locked="true" />
+      <color element="fill" rgb="#30291c" opacity="1.0" active="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" active="true" />
+      <color element="label" rgb="#e7cb90" opacity="1.0" active="true" />
+      <color element="secondary-label" rgb="#e7cb90" opacity="1.0" active="true" />
+      <color element="fill" rgb="#201d17" opacity="1.0" prelight="true" />
+      <color element="stroke" rgb="#b99a59" opacity="1.0" prelight="true" />
+      <color element="label" rgb="#e7cb90" opacity="1.0" prelight="true" />
+      <color element="secondary-label" rgb="#d4c19a" opacity="1.0" prelight="true" />
+      <color element="fill" rgb="#30291c" opacity="1.0" scanned="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" scanned="true" />
+      <color element="label" rgb="#e7cb90" opacity="1.0" scanned="true" />
+      <color element="secondary-label" rgb="#e7cb90" opacity="1.0" scanned="true" />
+      <color element="label" rgb="#706e64" opacity="1.0" insensitive="true" />
+      <color element="fill" rgb="#1b1c19" opacity="1.0" />
+      <color element="stroke" rgb="#414139" opacity="1.0" />
+      <color element="label" rgb="#cfcdc2" opacity="1.0" />
+      <color element="secondary-label" rgb="#a8a498" opacity="1.0" />
+    </key_group>
+    <key_group>layer0 layer1 layer2 layer<color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" active="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" active="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" active="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" active="true" />
+      <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" locked="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" locked="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" locked="true" />
+      <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" />
+      <color element="fill" rgb="#e7cb90" opacity="1.0" active="true" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" active="true" locked="true" />
+      <color element="label" rgb="#141414" opacity="1.0" active="true" locked="true" />
+      <color element="secondary-label" rgb="#343434" opacity="1.0" active="true" locked="true" />
+      <color element="fill" rgb="#e7cb90" opacity="1.0" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" locked="true" />
+      <color element="label" rgb="#141414" opacity="1.0" locked="true" />
+      <color element="secondary-label" rgb="#343434" opacity="1.0" locked="true" />
+      <color element="fill" rgb="#262218" opacity="1.0" active="true" />
+      <color element="stroke" rgb="#877446" opacity="1.0" active="true" />
+      <color element="label" rgb="#e7cb90" opacity="1.0" active="true" />
+      <color element="secondary-label" rgb="#e7cb90" opacity="1.0" active="true" />
+      <color element="fill" rgb="#201d17" opacity="1.0" prelight="true" />
+      <color element="stroke" rgb="#b99a59" opacity="1.0" prelight="true" />
+      <color element="label" rgb="#e7cb90" opacity="1.0" prelight="true" />
+      <color element="secondary-label" rgb="#d4c19a" opacity="1.0" prelight="true" />
+      <color element="fill" rgb="#30291c" opacity="1.0" scanned="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" scanned="true" />
+      <color element="label" rgb="#e7cb90" opacity="1.0" scanned="true" />
+      <color element="secondary-label" rgb="#e7cb90" opacity="1.0" scanned="true" />
+      <color element="label" rgb="#706e64" opacity="1.0" insensitive="true" />
+      <color element="fill" rgb="#1b1c19" opacity="1.0" />
+      <color element="stroke" rgb="#414139" opacity="1.0" />
+      <color element="label" rgb="#cfcdc2" opacity="1.0" />
+      <color element="secondary-label" rgb="#a8a498" opacity="1.0" />
+    </key_group>
+    <key_group>RTRN<color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" active="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" active="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" active="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" active="true" />
+      <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" locked="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" locked="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" locked="true" />
+      <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" />
+      <color element="fill" rgb="#e7cb90" opacity="1.0" active="true" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" active="true" locked="true" />
+      <color element="label" rgb="#141414" opacity="1.0" active="true" locked="true" />
+      <color element="secondary-label" rgb="#343434" opacity="1.0" active="true" locked="true" />
+      <color element="fill" rgb="#e7cb90" opacity="1.0" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" locked="true" />
+      <color element="label" rgb="#141414" opacity="1.0" locked="true" />
+      <color element="secondary-label" rgb="#343434" opacity="1.0" locked="true" />
+      <color element="fill" rgb="#30291c" opacity="1.0" active="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" active="true" />
+      <color element="label" rgb="#e7cb90" opacity="1.0" active="true" />
+      <color element="secondary-label" rgb="#e7cb90" opacity="1.0" active="true" />
+      <color element="fill" rgb="#201d17" opacity="1.0" prelight="true" />
+      <color element="stroke" rgb="#b99a59" opacity="1.0" prelight="true" />
+      <color element="label" rgb="#e7cb90" opacity="1.0" prelight="true" />
+      <color element="secondary-label" rgb="#d4c19a" opacity="1.0" prelight="true" />
+      <color element="fill" rgb="#30291c" opacity="1.0" scanned="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" scanned="true" />
+      <color element="label" rgb="#e7cb90" opacity="1.0" scanned="true" />
+      <color element="secondary-label" rgb="#e7cb90" opacity="1.0" scanned="true" />
+      <color element="label" rgb="#706e64" opacity="1.0" insensitive="true" />
+      <color element="fill" rgb="#1b1914" opacity="1.0" />
+      <color element="stroke" rgb="#766544" opacity="1.0" />
+      <color element="label" rgb="#e7cb90" opacity="1.0" />
+      <color element="secondary-label" rgb="#a8a498" opacity="1.0" />
+    </key_group>
+    <key_group>LWIN<color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" active="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" active="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" active="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" active="true" />
+      <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" locked="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" locked="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" locked="true" />
+      <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" />
+      <color element="fill" rgb="#e7cb90" opacity="1.0" active="true" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" active="true" locked="true" />
+      <color element="label" rgb="#141414" opacity="1.0" active="true" locked="true" />
+      <color element="secondary-label" rgb="#343434" opacity="1.0" active="true" locked="true" />
+      <color element="fill" rgb="#e7cb90" opacity="1.0" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" locked="true" />
+      <color element="label" rgb="#141414" opacity="1.0" locked="true" />
+      <color element="secondary-label" rgb="#343434" opacity="1.0" locked="true" />
+      <color element="fill" rgb="#30291c" opacity="1.0" active="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" active="true" />
+      <color element="label" rgb="#e7cb90" opacity="1.0" active="true" />
+      <color element="secondary-label" rgb="#e7cb90" opacity="1.0" active="true" />
+      <color element="fill" rgb="#201d17" opacity="1.0" prelight="true" />
+      <color element="stroke" rgb="#b99a59" opacity="1.0" prelight="true" />
+      <color element="label" rgb="#e7cb90" opacity="1.0" prelight="true" />
+      <color element="secondary-label" rgb="#d4c19a" opacity="1.0" prelight="true" />
+      <color element="fill" rgb="#30291c" opacity="1.0" scanned="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" scanned="true" />
+      <color element="label" rgb="#e7cb90" opacity="1.0" scanned="true" />
+      <color element="secondary-label" rgb="#e7cb90" opacity="1.0" scanned="true" />
+      <color element="label" rgb="#706e64" opacity="1.0" insensitive="true" />
+      <color element="fill" rgb="#1b1c19" opacity="1.0" />
+      <color element="stroke" rgb="#414139" opacity="1.0" />
+      <color element="label" rgb="#b99a59" opacity="1.0" />
+      <color element="secondary-label" rgb="#a8a498" opacity="1.0" />
+    </key_group>
+    <key_group>SPCE<color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" active="true" locked="true" />
+      <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" active="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" active="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" active="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" active="true" />
+      <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" locked="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" locked="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" locked="true" />
+      <color element="fill" rgb="#b99a59" opacity="1.0" pressed="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" pressed="true" />
+      <color element="label" rgb="#10100e" opacity="1.0" pressed="true" />
+      <color element="secondary-label" rgb="#282519" opacity="1.0" pressed="true" />
+      <color element="fill" rgb="#e7cb90" opacity="1.0" active="true" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" active="true" locked="true" />
+      <color element="label" rgb="#141414" opacity="1.0" active="true" locked="true" />
+      <color element="secondary-label" rgb="#343434" opacity="1.0" active="true" locked="true" />
+      <color element="fill" rgb="#e7cb90" opacity="1.0" locked="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" locked="true" />
+      <color element="label" rgb="#141414" opacity="1.0" locked="true" />
+      <color element="secondary-label" rgb="#343434" opacity="1.0" locked="true" />
+      <color element="fill" rgb="#30291c" opacity="1.0" active="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" active="true" />
+      <color element="label" rgb="#e7cb90" opacity="1.0" active="true" />
+      <color element="secondary-label" rgb="#e7cb90" opacity="1.0" active="true" />
+      <color element="fill" rgb="#201d17" opacity="1.0" prelight="true" />
+      <color element="stroke" rgb="#b99a59" opacity="1.0" prelight="true" />
+      <color element="label" rgb="#e7cb90" opacity="1.0" prelight="true" />
+      <color element="secondary-label" rgb="#d4c19a" opacity="1.0" prelight="true" />
+      <color element="fill" rgb="#30291c" opacity="1.0" scanned="true" />
+      <color element="stroke" rgb="#e7cb90" opacity="1.0" scanned="true" />
+      <color element="label" rgb="#e7cb90" opacity="1.0" scanned="true" />
+      <color element="secondary-label" rgb="#e7cb90" opacity="1.0" scanned="true" />
+      <color element="label" rgb="#706e64" opacity="1.0" insensitive="true" />
+      <color element="fill" rgb="#141414" opacity="1.0" />
+      <color element="stroke" rgb="#343434" opacity="1.0" />
+      <color element="label" rgb="#847753" opacity="1.0" />
+      <color element="secondary-label" rgb="#a8a498" opacity="1.0" />
+    </key_group>
+  </key_group>
+</color_scheme>

@@ -1,0 +1,8 @@
+#!/bin/sh
+menu_dir="/usr/lib/brassmoon-power"
+PATH=${PATH#"$menu_dir:"}
+export PATH
+if [ -r "$menu_dir/power-menu.so" ]; then
+    exec /usr/bin/xfce4-session --gtk-module="$menu_dir/power-menu.so" "$@"
+fi
+exec /usr/bin/xfce4-session "$@"

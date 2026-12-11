@@ -1,0 +1,13 @@
+active_text_color=#e7cb90
+inactive_text_color=#a3a3a3
+button_offset=1
+button_spacing=2
+frame_border_top=4
+full_width_title=true
+maximized_offset=0
+show_app_icon=true
+title_horizontal_offset=5
+title_shadow_active=false
+title_shadow_inactive=false
+title_vertical_offset_active=0
+title_vertical_offset_inactive=0

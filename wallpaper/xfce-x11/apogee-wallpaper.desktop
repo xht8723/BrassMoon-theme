@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Apogee Wallpaper
+Exec=/usr/bin/apogee-wallpaper
+OnlyShowIn=XFCE;
+Terminal=false
+StartupNotify=false

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Apogee WebKit Greeter
+Comment=LightDM Greeter
+Exec=/usr/bin/lightdm-webkit2-greeter --gtk-module=/usr/lib/apogee-session/greeter-power.so
+Type=Application
+X-Ubuntu-Gettext-Domain=lightdm-webkit2-greeter

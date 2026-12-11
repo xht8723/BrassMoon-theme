@@ -1,0 +1,17 @@
+html, body { overflow: hidden; }
+#greeter {
+  position: fixed;
+  inset: 0;
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+}
+#greeter .stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--scene-scale, 1));
+}
+
+/* The native entry draws the caret over this decorative hint. */
+#greeter .prompt-response:placeholder-shown { text-indent: .375em; }

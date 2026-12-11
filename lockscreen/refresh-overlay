@@ -1,0 +1,37 @@
+#!/usr/bin/python3
+"""Refresh the local overlay archive and its single checksum in the Arch recipe."""
+import gzip
+import hashlib
+import io
+import os
+from pathlib import Path
+import tarfile
+import tempfile
+
+root = Path(__file__).resolve().parent
+archive = root / 'arch/apogee-overlay.tar.gz'
+recipe = root / 'arch/PKGBUILD'
+before = hashlib.sha256(archive.read_bytes()).hexdigest()
+original = recipe.read_text()
+if original.count(before) != 1:
+    raise SystemExit('Existing overlay hash does not match the build recipe.')
+source = root / 'source'
+
+def reproducible(info):
+    info.uid = info.gid = 0
+    info.uname = info.gname = ''
+    info.mtime = 0
+    return info
+
+output = io.BytesIO()
+with gzip.GzipFile(fileobj=output, mode='wb', mtime=0) as compressed:
+    with tarfile.open(fileobj=compressed, mode='w', format=tarfile.GNU_FORMAT) as tar:
+        tar.add(source, arcname='.', filter=reproducible)
+data = output.getvalue()
+after = hashlib.sha256(data).hexdigest()
+for target, content in ((archive, data), (recipe, original.replace(before, after).encode())):
+    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as f:
+        f.write(content)
+        os.fchmod(f.fileno(), 0o644)
+    os.replace(f.name, target)
+print(after, archive.name)

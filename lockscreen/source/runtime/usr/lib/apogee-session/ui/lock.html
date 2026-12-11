@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src file:; style-src file: 'unsafe-inline'; img-src file: data:; font-src file:; media-src file:; connect-src 'none'; form-action 'none'"><title>Unlock</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="file:///usr/share/lightdm-webkit/themes/apogee/styles.css">
+  <link rel="stylesheet" href="lock.css">
+  <script src="file:///usr/share/lightdm-webkit/themes/apogee/background.js" defer></script>
+  <script src="file:///usr/share/lightdm-webkit/themes/apogee/transitions.js" defer></script>
+  <script src="lock.js" defer></script>
+</head>
+<body>
+  <main inert aria-hidden="true" class="preview" id="greeter" data-phase="mapping" aria-label="Apogee sign in">
+    <section class="stage" aria-label="Tycho Crater">
+      <canvas class="loop-backing" aria-hidden="true" hidden></canvas>
+      <video class="background" data-source="file:///usr/share/lightdm-webkit/themes/apogee/assets/terrain/tycho-30.webm" preload="auto" muted playsinline aria-hidden="true"></video>
+      <canvas class="loop-frame" aria-hidden="true" hidden></canvas>
+      <svg class="target" viewBox="0 0 160 160" aria-hidden="true">
+        <path class="target-line" d="M80 6V69"/>
+        <path class="target-cue" d="M78.2 11l1.8 2 1.8-2"/>
+        <g class="reticle" transform="translate(80 77)">
+          <g class="survey">
+            <g class="lock-ring">
+              <circle class="outer-ring" r="58"/><circle class="bearing" r="30"/>
+              <circle class="lock-sectors" r="58" pathLength="100"/>
+              <path class="bearing-ticks" d="M0.000 -30.000l0.000 -3.300 M5.853 -29.424l0.137 -0.687 M11.481 -27.716l0.268 -0.647 M16.667 -24.944l0.389 -0.582
+              M21.213 -21.213l1.273 -1.273 M24.944 -16.667l0.582 -0.389 M27.716 -11.481l0.647 -0.268 M29.424 -5.853l0.687 -0.137
+              M30.000 0l3.300 0 M29.424 5.853l0.687 0.137 M27.716 11.481l0.647 0.268 M24.944 16.667l0.582 0.389
+              M21.213 21.213l1.273 1.273 M16.667 24.944l0.389 0.582 M11.481 27.716l0.268 0.647 M5.853 29.424l0.137 0.687
+              M0.000 30.000l0.000 3.300 M-5.853 29.424l-0.137 0.687 M-11.481 27.716l-0.268 0.647 M-16.667 24.944l-0.389 0.582
+              M-21.213 21.213l-1.273 1.273 M-24.944 16.667l-0.582 0.389 M-27.716 11.481l-0.647 0.268 M-29.424 5.853l-0.687 0.137
+              M-30.000 0.000l-3.300 0.000 M-29.424 -5.853l-0.687 -0.137 M-27.716 -11.481l-0.647 -0.268 M-24.944 -16.667l-0.582 -0.389
+              M-21.213 -21.213l-1.273 -1.273 M-16.667 -24.944l-0.389 -0.582 M-11.481 -27.716l-0.268 -0.647 M-5.853 -29.424l-0.137 -0.687"/>
+            </g>
+            <circle class="inner-ring" r="15"/>
+          </g>
+          <path class="target-cross lock-x" d="M-13 0h3.2 M9.8 0H13"/>
+          <path class="target-cross lock-y" d="M0 -13v3.2 M0 9.8V13"/>
+          <path class="target-diamond" d="M0 -8.3 5.9 0 0 6.1 -5.9 0Z"/>
+          <path class="target-facet" d="M0 -8.3 5.9 0 2.4 -.9Z"/>
+          <path class="target-seam" d="M-5.9 0 -2.1 .9 0 6.1"/>
+          <path class="target-core" d="M0 -2.1 1.8 0 0 1.8 -1.8 0Z"/>
+          <g class="station-label" transform="translate(14 14)">
+            <path d="M-7 -7 0 0h5"/>
+            <text x="8" y="1.3">Tycho Central Peak</text>
+            <text class="station-height" x="8" y="7.3">-956 M  /  LUNAR DATUM</text>
+          </g>
+        </g>
+      </svg>
+      <form class="login" aria-label="Sign in" autocomplete="off" inert>
+        <svg class="form-frame" viewBox="0 0 132 85" aria-hidden="true">
+          <path d="M4 .3H131.7V78L128 82H69l-3 3-3-3H.3V4Z"/>
+          <path class="corner-ink" d="M.3 13V4L4 .3h12"/>
+        </svg>
+        <svg class="panel-orbit" viewBox="-11 -10 154 104" aria-hidden="true">
+          <defs>
+            <path id="panel-rail" pathLength="100" d="M0 -7 H134l6 6 V81l-7 7 H-1l-7 -7 V1Z"/>
+            <clipPath id="rail-sections">
+              <rect x="-10" y="-9" width="42.24" height="26.24"/>
+              <rect x="79.2" y="-9" width="62.8" height="16.4"/>
+              <rect x="101.64" y="56.58" width="40.36" height="34.42"/>
+              <rect x="-10" y="67.24" width="58.08" height="23.76"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#rail-sections)">
+            <use class="panel-rail" href="#panel-rail"/>
+            <use class="panel-trace motion-layer" href="#panel-rail"/>
+          </g>
+        </svg>
+        <div class="login-meta">
+          <label for="username">LOCAL ACCOUNT</label>
+          <span class="session-name"></span>
+          <button class="change-account" type="button" hidden>Change account</button>
+        </div>
+        <input class="account-name" id="username" type="text" placeholder="Username"
+          autocapitalize="none" spellcheck="false" disabled>
+        <label class="prompt-label" id="prompt-label" for="response" hidden>Password</label>
+        <div class="key-row">
+          <div class="login-field">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.8 7V5a3.2 3.2 0 0 1 6.4 0v2 M3 7h10v7H3z M8 9.7v1.8"/></svg>
+            <input class="prompt-response" id="response" type="password" aria-labelledby="prompt-label"
+              placeholder="Password" autocapitalize="none" spellcheck="false" disabled>
+          </div>
+          <button class="keyboard-toggle" type="button" aria-controls="touch-keyboard"
+            aria-label="Show keyboard" title="Show keyboard" aria-expanded="false" hidden disabled>
+            <img src="file:///usr/share/lightdm-webkit/themes/apogee/assets/keyboard.svg" alt="" width="44" height="44">
+          </button>
+          <button class="submit" type="submit" aria-label="Continue" disabled><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M2 7h13m-5-5 5 5-5 5"/></svg></button>
+        </div>
+        <div class="login-message" role="status" aria-atomic="true"></div>
+        <div class="authorized-view" hidden>
+          <div class="authorized-title" role="status">Authorized</div>
+          <pre class="session-log" aria-hidden="true"></pre>
+        </div>
+      </form>
+      <section id="touch-keyboard" class="touch-keyboard" aria-label="On-screen keyboard" hidden></section>
+    </section>
+    <noscript><p class="notice">JavaScript is required to sign in.</p></noscript>
+  </main>
+</body>
+</html>

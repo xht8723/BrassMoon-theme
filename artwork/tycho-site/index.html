@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Apogee · Tycho Crater</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="assets/terrain/tycho-scene.js" defer></script>
+  <script src="overlay.js" defer></script>
+  <script src="random.js" defer></script>
+  <script src="transitions.js" defer></script>
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <main class="preview" id="preview" data-phase="mapping" aria-label="Apogee lunar terrain preview">
+    <section class="viewer" id="viewer" aria-label="Tycho Crater">
+      <div class="stage-slot" id="stage-slot"></div>
+      <div class="desktop-bar" hidden>
+        <span>Apogee <span class="desktop-session">/ Xfce desktop preview</span></span>
+        <button class="tool-button" id="replay-desktop" type="button">Replay greeter</button>
+      </div>
+    </section>
+    <noscript><p class="notice">Enable JavaScript to view the Tycho preview.</p></noscript>
+  </main>
+</body>
+</html>

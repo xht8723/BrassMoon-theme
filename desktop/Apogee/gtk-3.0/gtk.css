@@ -1,0 +1,27 @@
+@import url("file:///usr/share/themes/adw-gtk3-dark/gtk-3.0/gtk.css");
+@import url("../palette.css");
+@import url("../controls.css");
+@import url("panel.css");
+
+/* Settings Manager paints each category label with an Exo cell renderer. */
+.exoiconview .cell {
+  background-color: #111111;
+  border: 1px solid transparent;
+  border-image: url("../assets/category.png") 7 fill / 5px stretch;
+  border-radius: 0;
+  color: @view_fg_color;
+}
+.exoiconview .cell:hover {
+  background-color: #201c15;
+  color: @accent_color;
+  border-image-source: url("../assets/hover.png");
+}
+.exoiconview .cell:selected {
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+  border-image-source: url("../assets/pressed.png");
+}
+.exoiconview .cell:focus {
+  outline: 1px solid @accent_color;
+  outline-offset: -1px;
+}

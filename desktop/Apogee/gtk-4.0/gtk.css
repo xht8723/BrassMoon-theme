@@ -1,0 +1,12 @@
+@import url("file:///usr/share/themes/adw-gtk3-dark/gtk-4.0/gtk.css");
+@import url("../palette.css");
+@import url("../controls.css");
+
+:root {
+  --accent-color: #e7cb90;
+  --accent-bg-color: #b99a59;
+  --accent-fg-color: #101010;
+  --active-toggle-bg-color: #b99a59;
+  --active-toggle-fg-color: #101010;
+  --border-color: #343434;
+}

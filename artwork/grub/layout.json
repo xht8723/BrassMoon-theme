@@ -1,0 +1,8 @@
+{
+  "logical_canvas": [540, 360], "native_canvas": [2160, 1440], "scale": 4,
+  "orbit": {"center": [142, 177], "countdown_radius": 102, "moon_radius": 44, "tick_inner_radius": 103, "tick_outer_radius": 109, "counter_baseline": [142, 261]},
+  "menu": {"heading_baseline": [293,111], "row_origin": [293,136], "row_size": [209,36], "gap": 11, "row_pitch": 47, "label_inset": [28,22], "index_inset": [194,22], "corner_chamfer": 8},
+  "palette": {"background":"#000000","structural":"#343434","muted":"#776343","brass":"#b99a59","active":"#e7cb90","selected_background":"#16130d","inactive_background":"#060606","inactive_text":"#929292"},
+  "countdown": {"preview_seconds":5,"native_ticks":100,"native_tick_bitmap":"timer-tick.png","ticks_disappear":true,"bind_id":"__timeout__"},
+  "notes":"Reference geometry only; validate actual GOP resolution, menu entries, PF2 names and GRUB behavior before installing."
+}

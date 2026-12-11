@@ -1,0 +1,92 @@
+.xfce4-panel.background {
+  background-color: transparent;
+  background-image: linear-gradient(#101010, #101010);
+  background-origin: border-box;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: calc(100% - 12px) calc(100% - 12px);
+  border-image: url("../assets/panel.png") 7 fill / 7px stretch;
+  color: @panel_fg_color;
+  transition: none;
+}
+.xfce4-panel.background button {
+  background: transparent;
+  border-image: none;
+  border-radius: 0;
+  color: @panel_fg_color;
+  box-shadow: none;
+  transition: none;
+}
+.xfce4-panel.background button:hover:not(:active):not(:checked) {
+  background-color: #221f19;
+  color: @accent_color;
+  box-shadow: inset 0 -2px #8d7548;
+}
+.xfce4-panel.background button:checked,
+.xfce4-panel.background button:checked:hover,
+.xfce4-panel.background button:active {
+  background-color: #29251c;
+  color: @accent_color;
+  box-shadow: inset 0 -2px @accent_bg_color;
+}
+.xfce4-panel.background button:disabled {
+  color: #777777;
+  box-shadow: none;
+}
+.xfce4-panel.background separator { background-color: #343434; }
+
+/* The Applications button on the top panel. */
+.xfce4-panel.background #applicationmenu-button {
+  min-width: 36px;
+  box-shadow: inset -1px 0 #343434;
+}
+.xfce4-panel.background #applicationmenu-button:hover,
+.xfce4-panel.background #applicationmenu-button:checked {
+  color: @accent_color;
+  box-shadow: inset -1px 0 #343434, inset 0 -2px @accent_bg_color;
+}
+
+/* Garcon uses unclassified native GTK popups for the launcher and its categories. */
+window.popup > menu:not(.context-menu):not(.combo) {
+  padding: 5px;
+  background-color: transparent;
+  background-image: linear-gradient(#101010, #101010);
+  background-origin: border-box;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: calc(100% - 12px) calc(100% - 12px);
+  border: 1px solid transparent;
+  border-radius: 0;
+  border-image: url("../assets/panel.png") 7 fill / 7px stretch;
+}
+window.popup > menu:not(.context-menu):not(.combo) > menuitem {
+  min-height: 23px;
+  padding: 3px 10px;
+  color: @panel_fg_color;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+window.popup > menu:not(.context-menu):not(.combo) > menuitem:hover,
+window.popup > menu:not(.context-menu):not(.combo) > menuitem:selected {
+  color: @accent_color;
+  background-image: linear-gradient(#201c15, #201c15);
+  background-origin: border-box;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: calc(100% - 12px) calc(100% - 12px);
+  border-image: url("../assets/hover.png") 7 fill / 7px stretch;
+}
+window.popup > menu:not(.context-menu):not(.combo) > menuitem:disabled {
+  color: #747474;
+  background-image: none;
+  border-image: none;
+}
+window.popup > menu:not(.context-menu):not(.combo) > menuitem > arrow { color: @accent_bg_color; }
+window.popup > menu:not(.context-menu):not(.combo) > menuitem:hover > arrow { color: @accent_color; }
+window.popup > menu:not(.context-menu):not(.combo) > separator {
+  min-height: 1px;
+  margin: 4px 9px;
+  background-color: @borders;
+}

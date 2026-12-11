@@ -1,0 +1,57 @@
+headerbar {
+  border-radius: 0;
+  box-shadow: inset 0 -1px #76633e;
+}
+headerbar:backdrop { box-shadow: inset 0 -1px #343434; }
+headerbar .title { font-weight: bold; }
+
+/* Include composed, toolbar and dialog buttons. Panels have their own treatment. */
+.background:not(.xfce4-panel) button:not(.destructive-action):not(.link) {
+  background-color: transparent;
+  background-image: linear-gradient(#111111, #111111);
+  background-origin: border-box;
+  background-clip: border-box;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: calc(100% - 12px) calc(100% - 12px);
+  border: 1px solid transparent;
+  border-image: url("assets/button.png") 7 fill / 7px stretch;
+  border-radius: 0;
+  box-shadow: none;
+  transition: none;
+  color: @window_fg_color;
+}
+.background:not(.xfce4-panel) button:not(.destructive-action):not(.link):hover {
+  border-image-source: url("assets/hover.png");
+  background-image: linear-gradient(#201c15, #201c15);
+  color: @accent_color;
+}
+.background:not(.xfce4-panel) button:not(.destructive-action):not(.link):checked,
+.background:not(.xfce4-panel) button:not(.destructive-action):not(.link):active,
+.background:not(.xfce4-panel) button:not(.destructive-action):not(.link).suggested-action {
+  border-image-source: url("assets/pressed.png");
+  background-image: linear-gradient(@accent_bg_color, @accent_bg_color);
+  color: @accent_fg_color;
+}
+.background:not(.xfce4-panel) button:not(.destructive-action):not(.link).suggested-action:hover { color: #000000; }
+.background:not(.xfce4-panel) button:not(.destructive-action):not(.link):disabled,
+.background:not(.xfce4-panel) button:not(.destructive-action):not(.link).suggested-action:disabled {
+  border-image-source: url("assets/disabled.png");
+  background-image: linear-gradient(#101010, #101010);
+  color: #747474;
+}
+entry {
+  background: @view_bg_color;
+  color: @view_fg_color;
+  caret-color: @accent_color;
+  border: 1px solid #545454;
+  border-radius: 0;
+  box-shadow: none;
+}
+entry:focus, entry:focus-within {
+  border-color: @accent_bg_color;
+  box-shadow: inset 0 0 0 1px @accent_bg_color;
+}
+entry:disabled { border-color: #2e2e2e; color: #747474; }
+selection { background-color: @accent_bg_color; color: @accent_fg_color; }
+notebook > header > tabs > tab:checked { box-shadow: inset 0 -2px @accent_bg_color; }

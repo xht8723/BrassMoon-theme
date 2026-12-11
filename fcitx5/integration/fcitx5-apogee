@@ -1,0 +1,10 @@
+#!/bin/sh
+# Limit the language artwork to Fcitx, including its no-focus keyboard fallback.
+user_data=${XDG_DATA_HOME:-"$HOME/.local/share"}
+tray_data="/usr/share/fcitx5/themes/apogee/tray"
+if [ "$user_data" != "$tray_data" ]; then
+    export FCITX_DATA_HOME=${FCITX_DATA_HOME:-"$user_data/fcitx5"}
+    export XDG_DATA_DIRS="$user_data:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+    export XDG_DATA_HOME="$tray_data"
+fi
+exec /usr/bin/fcitx5 "$@"

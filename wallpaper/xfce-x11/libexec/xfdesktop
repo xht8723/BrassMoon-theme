@@ -1,0 +1,5 @@
+#!/usr/bin/bash
+# The adapter clears LD_PRELOAD in its constructor, before desktop children start.
+export LD_PRELOAD="${BASH_SOURCE[0]%/*}/xfdesktop-icons.so${LD_PRELOAD:+:$LD_PRELOAD}"
+# Preserve this launch command in Xfce's saved session and restart records.
+exec -a "$0" /usr/bin/xfdesktop "$@"

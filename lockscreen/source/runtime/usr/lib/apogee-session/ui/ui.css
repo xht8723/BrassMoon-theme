@@ -1,0 +1,50 @@
+#apogee-power {
+  background: none;
+  border: none;
+  border-image: none;
+  box-shadow: none;
+  outline: none;
+  padding: 0;
+}
+#apogee-power:hover image, #apogee-power:focus image {
+  -gtk-icon-effect: highlight;
+  -gtk-icon-transform: scale(1.12);
+}
+#apogee-power:active image { -gtk-icon-transform: scale(.96); }
+
+#apogee-power-panel button, #apogee-keys button {
+  background-image:none; background-color:#141414; color:#e3ded2; border:1px solid #514d42;
+  box-shadow:none; border-radius:0; padding:5px; text-shadow:none;
+}
+#apogee-power-panel button:focus, #apogee-power-panel button:hover,
+#apogee-keys button:hover { border-color:#e7cb90; background-color:#211e17; }
+#apogee-power-panel button:disabled { color:#757168; opacity:.5; }
+#apogee-shade { background-color:rgba(0,0,0,.82); }
+#apogee-power-panel { background-color:#111210; color:#e3ded2; border:1px solid #b99a59;
+  padding:24px; font:22px "IBM Plex Mono",monospace; }
+#apogee-power-panel button { padding:12px 22px; font:19px "IBM Plex Mono",monospace; }
+#apogee-native-entry { min-width:0;min-height:0; padding:0; margin:0; background:none;
+  border:none; border-radius:0;box-shadow:none;color:#e9e7df;caret-color:#e7cb90;font:28px Arial,sans-serif; }
+#apogee-invisible { min-width:0;min-height:0;padding:0;border:none;box-shadow:none;background:none; }
+#apogee-keys { padding:18px 32px 22px; background-color:#0b0b0b; border-top:2px solid #b99a59; }
+#apogee-keys button { font:30px "IBM Plex Mono",monospace;min-width:0;min-height:0; }
+
+
+#apogee-power-panel button {
+  background-color:transparent; background-image:linear-gradient(#141414,#141414);
+  background-size:calc(100% - 14px) calc(100% - 14px); background-position:center; background-repeat:no-repeat;
+  border:1px solid transparent; border-image:url("button.png") 7 fill / 7px stretch;
+}
+#apogee-power-panel button:focus, #apogee-power-panel button:hover {
+  border-image-source:url("hover.png"); color:#e7cb90;
+}
+#apogee-power-panel button:active { border-image-source:url("pressed.png"); }
+#apogee-native-entry, #apogee-invisible { border-image:none; outline:none; }
+
+#apogee-keys button, #apogee-keys button.function-key {
+  border:1px solid transparent; background:none; padding:0; color:#e2e0d7;
+  border-image:url("key.svg") 9 fill / 9px stretch; font:32px "IBM Plex Mono",monospace;
+}
+#apogee-keys button.function-key { color:#d3bd90; font-size:25px; }
+#apogee-keys button:hover { border-image-source:url("key-hover.svg"); }
+#apogee-keys button:active, #apogee-keys button:checked { border-image-source:url("key-pressed.svg");color:#0b0b0b; }

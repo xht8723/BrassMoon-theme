@@ -1,0 +1,9 @@
+[Plymouth Theme]
+Name=Apogee
+Description=Lunar instrumentation on a black backdrop
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/apogee
+ScriptFile=/usr/share/plymouth/themes/apogee/apogee.script
+ConsoleLogBackgroundColor=0x000000ff

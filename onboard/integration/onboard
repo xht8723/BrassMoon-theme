@@ -1,0 +1,105 @@
+#!/usr/bin/python
+"""Start Onboard with the Apogee Compact pointer feedback and instrument frame."""
+import os
+from Onboard import OnboardGtk
+from Onboard.KeyboardWidget import KeyboardWidget
+
+config = OnboardGtk.config
+
+class ApogeeKeyboard(KeyboardWidget):
+    __gtype_name__ = 'ApogeeOnboardKeyboard'
+    hovered_key = None
+    reference_layout = None
+    home_keys = ()
+
+    def themed(self):
+        return (os.path.basename(config.layout) in ('Apogee Compact', 'Apogee Compact.onboard')
+                and os.path.basename(config.theme_settings.color_scheme_filename) == 'Apogee.colors')
+
+    def highlight(self, key):
+        if key is self.hovered_key:
+            return
+        old, self.hovered_key = self.hovered_key, key
+        updates = []
+        if old is not None:
+            old.prelight = False
+            if old.get_layout_root() is self.get_layout() or old.is_path_visible():
+                updates.append(old)
+        if key is not None:
+            key.prelight = True
+            updates.append(key)
+        if updates:
+            self.redraw(updates)
+
+    def on_input_sequence_update(self, sequence):
+        super().on_input_sequence_update(sequence)
+        if sequence.primary:
+            key = None
+            if self.themed() and not sequence.is_touch() and not self.touch_handles.active:
+                key = self.get_key_at_location(sequence.point)
+            self.highlight(key)
+
+    def on_input_sequence_begin(self, sequence):
+        if sequence.is_touch():
+            self.highlight(None)
+        return super().on_input_sequence_begin(sequence)
+
+    def on_leave_notify(self, widget, event):
+        if not self.canvas_rect.is_point_within((event.x, event.y)):
+            self.highlight(None)
+        return super().on_leave_notify(widget, event)
+
+    def _draw_background(self, cr, lod):
+        if (not self.themed() or config.xid_mode or config.has_window_decoration()
+                or config.window.transparent_background):
+            return super()._draw_background(cr, lod)
+        # The native drawing pass has already created a transparent Cairo group.
+        # Use the same frame as the design, scaled for resized and portrait windows.
+        w, h = self.get_allocated_width(), self.get_allocated_height()
+        cut = max(3, min(13, h * .033, w * .015))
+        cr.save()
+        cr.move_to(.7 + cut, .7)
+        cr.line_to(w - .7, .7)
+        cr.line_to(w - .7, h - cut - .7)
+        cr.line_to(w - cut - .7, h - .7)
+        cr.line_to(.7, h - .7)
+        cr.line_to(.7, cut + .7)
+        cr.close_path()
+        cr.set_source_rgba(*self.get_background_rgba())
+        cr.fill_preserve()
+        cr.set_source_rgb(75/255, 73/255, 63/255)
+        cr.set_line_width(1.3)
+        cr.stroke()
+        for x,y,sign,col in ((.7,.7,1,(185,154,89)),(w-.7,h-.7,-1,(117,100,67))):
+            cr.move_to(x,y+sign*2*cut)
+            cr.line_to(x,y+sign*cut)
+            cr.line_to(x+sign*cut,y)
+            cr.line_to(x+sign*3.2*cut,y)
+            cr.set_source_rgb(*(c/255 for c in col))
+            cr.stroke()
+        cr.restore()
+        return True
+
+    def _on_draw(self, widget, cr):
+        super()._on_draw(widget, cr)
+        layout = self.get_layout()
+        if not layout or not self.themed() or self.touch_handles.active:
+            return
+        if layout is not self.reference_layout:
+            self.reference_layout = layout
+            self.home_keys = tuple(k for k in layout.iter_keys() if k.id in ('AC04','AC07'))
+        cr.save()
+        for key in self.home_keys:
+            if key.is_path_visible():
+                x,y,w,h = key.get_canvas_border_rect()
+                cr.move_to(x+w*.44, y+h*.85)
+                cr.line_to(x+w*.56, y+h*.85)
+                cr.set_source_rgba(*(key.get_label_color()[:3] if key.pressed else (.52,.46,.32)), self._opacity)
+                cr.set_line_width(max(1,h*.022))
+                cr.stroke()
+        cr.restore()
+
+# Onboard creates its keyboard widget internally and exposes no theme hook for pointer motion.
+OnboardGtk.KeyboardWidget = ApogeeKeyboard
+if __name__ == '__main__':
+    OnboardGtk.OnboardGtk()

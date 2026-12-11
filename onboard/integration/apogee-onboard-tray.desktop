@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Onboard tray icon
+Comment=Start the on-screen keyboard in the notification area
+Icon=onboard
+Exec=/usr/bin/gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus --method org.freedesktop.DBus.StartServiceByName org.onboard.Onboard 0
+OnlyShowIn=XFCE;
+StartupNotify=false
+Terminal=false

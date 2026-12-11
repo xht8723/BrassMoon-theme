@@ -1,0 +1,6 @@
+pre_remove() {
+    if [ -x /usr/bin/apogee-session-theme ]; then
+        /usr/bin/apogee-session-theme restore-system
+    fi
+}
+

@@ -1,0 +1,67 @@
+#!/usr/bin/python
+"""Select the Apogee greeter and lock screen, or restore the packaged defaults."""
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+old = "lightdm-webkit2-greeter"
+new = "apogee-power"
+share = Path("/usr/share/apogee-session")
+def select_system(enable):
+    if os.geteuid() != 0:
+        raise SystemExit("Changing the greeter selection requires root.")
+    conf = Path("/etc/lightdm/lightdm.conf")
+    content = conf.read_text()
+    previous, target = (old, new) if enable else (new, old)
+    lines = content.splitlines(keepends=True)
+    section = ""
+    for index, line in enumerate(lines):
+        if line.strip().startswith("["):
+            section = line.strip()
+        if section != "[Seat:*]":
+            continue
+        if line.strip() == "greeter-session=" + target:
+            return
+        if line.strip() == "greeter-session=" + previous:
+            lines[index] = "greeter-session=" + target + "\n"
+            break
+    else:
+        raise SystemExit("The default seat has a different greeter selection. Left it unchanged.")
+    with tempfile.NamedTemporaryFile(mode="w", dir=conf.parent, delete=False) as f:
+        f.write("".join(lines))
+        f.flush()
+        os.fchmod(f.fileno(),conf.stat().st_mode & 0o777)
+        os.fchown(f.fileno(),conf.stat().st_uid,conf.stat().st_gid)
+        os.fsync(f.fileno())
+    os.replace(f.name,conf)
+
+def select_user(enable):
+    paths = [(Path(os.environ.get("XDG_CONFIG_HOME",Path.home()/".config"))/"autostart"/"xfce4-screensaver.desktop",share/"xfce4-screensaver.desktop"),
+             (Path(os.environ.get("XDG_DATA_HOME",Path.home()/".local/share"))/"dbus-1/services/org.xfce.ScreenSaver.service",share/"org.xfce.ScreenSaver.service")]
+    for dest,src in paths:
+        if dest.is_symlink() and dest.readlink() == src:
+            continue
+        if os.path.lexists(dest) and enable:
+            raise SystemExit(f"Preserved existing local selection at {dest}")
+    for dest,src in paths:
+        if enable and not dest.is_symlink():
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.symlink_to(src)
+        elif not enable and dest.is_symlink() and dest.readlink() == src:
+            dest.unlink()
+
+if len(sys.argv) != 2 or sys.argv[1] not in ("enable","restore","enable-system","restore-system"):
+    raise SystemExit("Usage: apogee-session-theme enable | restore")
+action=sys.argv[1]
+if action.endswith("-system"):
+    select_system(action.startswith("enable"))
+else:
+    if os.geteuid() == 0:
+        raise SystemExit("Run as the desktop user. The greeter selector will request sudo.")
+    enable=action=="enable"
+    select_user(enable)
+    subprocess.run(["sudo", "/usr/bin/apogee-session-theme", action+"-system"], check=True)
+    print("Selection saved. The locker takes effect at sign-in and the greeter at the next LightDM start or reboot.")
+

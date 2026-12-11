@@ -1,0 +1,48 @@
+from pathlib import Path
+import math, json, zipfile
+import cairosvg
+from PIL import Image
+from xml.etree import ElementTree as ET
+P=Path(__file__).resolve().parent; S=P/'svg'; T=P/'theme'; S.mkdir(exist_ok=True); T.mkdir(exist_ok=True)
+svg=lambda w,h,body: f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg>'
+def write(name,w,h,body,out=None,scale=4):
+ p=S/(name+'.svg'); p.write_text(svg(w,h,body)); ET.parse(p)
+ if out: cairosvg.svg2png(url=str(p),write_to=str(out),output_width=round(w*scale),output_height=round(h*scale))
+ return p
+frame='''<rect width="540" height="360" fill="#000"/><g fill="none" stroke="#444" stroke-width=".6"><path d="M14 29 V14 H29 M511 14 H526 V29 M14 331 V346 H29 M511 346 H526 V331"/><path d="M263 14 H277 M270 7 V21 M263 346 H277 M270 339 V353"/><path d="M14 173 V187 M7 180 H21 M526 173 V187 M519 180 H533"/></g>'''
+base='''<circle r="112" stroke="#252525" stroke-width=".6" stroke-dasharray="2 5"/><circle r="102" stroke="#333" stroke-width=".6"/>'''
+base+=''.join(f'<path d="M0 -103 V{-109 if i%5==0 else -106}" transform="rotate({i*6})" stroke="{"#8e7850" if i%5==0 else "#444"}" stroke-width=".7"/>' for i in range(60))
+base+='''<path d="M-124 0 H124 M0 -121 V121" stroke="#343434" stroke-width=".6" stroke-dasharray="3 5"/><ellipse rx="111" ry="39" transform="rotate(-32)" stroke="#776343" stroke-width=".8"/><ellipse rx="92" ry="29" transform="rotate(-32)" stroke="#444" stroke-width=".65"/><circle r="44" fill="#000" stroke="#776343" stroke-width=".75"/><path d="M0 -44 A44 44 0 0 1 0 44 A23 44 0 0 0 0 -44Z" fill="#b99a59"/><circle r="53" stroke="#444" stroke-width=".6"/><circle cx="86" cy="-59" r="4" fill="#000" stroke="#e7cb90" stroke-width=".9"/><circle cx="86" cy="-59" r="1.5" fill="#e7cb90"/><path d="M90 -62 L103 -75 H115" stroke="#99835b" stroke-width=".6"/><path d="M-80 80 L-94 94 H-110" stroke="#99835b" stroke-width=".7"/>'''
+headers='''<g font-family="monospace"><text x="32" y="34" font-size="10" letter-spacing="4" fill="#ddd">APOGEE</text><text x="32" y="46" font-size="5.5" letter-spacing="1.6" fill="#776343">BOOT INTERFACE / 01</text><text x="508" y="34" font-size="6" letter-spacing="1" fill="#888" text-anchor="end">UEFI / X86_64</text><text x="293" y="111" font-size="7" letter-spacing="2" fill="#b99a59">SELECT BOOT TARGET</text><path d="M293 123 H502" stroke="#494949" stroke-width=".6"/><text x="32" y="327" font-size="6" letter-spacing=".8" fill="#777">↑ ↓ SELECT     ENTER BOOT</text><text x="508" y="327" text-anchor="end" font-size="6" letter-spacing=".8" fill="#777">E EDIT     C CONSOLE</text></g>'''
+background=frame+'<g transform="translate(142 177)" fill="none">'+base+'</g>'+headers
+write('background',540,360,background,T/'background.png')
+# Reference retains original design and labels. The native draft draws the menu and timer separately.
+sel='''<path d="M8 0 H201 L209 8 V28 L201 36 H0 V8Z" fill="#16130d" stroke="#b99a59" stroke-width=".9"/><path d="M0 8 V28" stroke="#e7cb90" stroke-width="2.5"/><path d="M13 14 L19 18 L13 22Z" fill="#e7cb90"/>'''
+unsel='''<path d="M0 0 H209 V36 H0Z" stroke="#373737" stroke-width=".6" fill="#060606"/>'''
+# include independent menu state assets, with padding for stroke
+for name,b in [('selected-row',sel),('unselected-row',unsel)]:
+ write(name,211,38,'<g transform="translate(1 1)">'+b+'</g>')
+labels=['Arch Linux','Advanced options','UEFI settings']
+rows=''
+for i,l in enumerate(labels):
+ rows+=f'<g class="menu-row" data-i="{i}" transform="translate(293 {136+47*i})"><g class="inactive" style="display:{"none" if i==0 else "inline"}">{unsel}</g><g class="active" style="display:{"inline" if i==0 else "none"}">{sel}</g><text class="row-label" x="28" y="22" font-size="9" fill="{"#e7cb90" if i==0 else "#929292"}">{l}</text><text class="row-index" x="194" y="22" font-size="6" text-anchor="end" fill="{"#b99a59" if i==0 else "#666"}">0{i+1}</text></g>'
+ref=background+'''<g transform="translate(142 177)" fill="none"><path id="countdown-arc" d="M0 -102 A102 102 0 1 1 -96 -35" stroke="#b99a59" stroke-width="1.8"/><text id="countdown-number" x="0" y="84" fill="#e7cb90" font-size="16" font-family="monospace" text-anchor="middle">05</text></g><g font-family="monospace">'''+rows+'</g>'
+refpath=write('apogee-grub-reference',540,360,ref,P/'reference.png')
+# Native countdown uses a small symmetric dot, not a radial tick; GRUB draws repeated bitmaps.
+write('timer-tick',3,3,'<path d="M1.5 .15 2.85 1.5 1.5 2.85 .15 1.5Z" fill="#b99a59"/>',T/'timer-tick.png')
+write('timer-center',1,1,'',T/'timer-center.png')
+# Native nine-slice assets. Use a 4x design grid. Corners 8 design units; left edge 2 units with accent; selected arrow is a separate reference detail not native in these slices.
+for prefix,fill,stroke,accent in [('select','#16130d','#b99a59','#e7cb90'),('item','#060606','#373737','#373737')]:
+  # Each row: 209x36, use a 9-slice tile set cropped from a reference outline.
+  body=('<path d="M8 0.6 H200.7 L208.4 8 V28 L200.7 35.4 H8 L.6 28 V8Z"' if prefix=='select' else '<rect x=".6" y=".6" width="207.8" height="34.8"')+f' fill="{fill}" stroke="{stroke}" stroke-width=".8"/>'
+  if prefix=='select': body+='<path d="M1.1 9 V27" stroke="#e7cb90" stroke-width="1.8"/>'
+  p=write(prefix+'-native-row',209,36,body)
+  import io
+  im=Image.open(io.BytesIO(cairosvg.svg2png(url=str(p),output_width=836,output_height=144))).convert('RGBA')
+  xs=[0,32,804,836]; ys=[0,32,112,144]
+  for j,rr in enumerate([['nw','n','ne'],['w','c','e'],['sw','s','se']]):
+    for i,suffix in enumerate(rr):
+      crop=im.crop((xs[i],ys[j],xs[i+1],ys[j+1])); crop.save(T/f'{prefix}_{suffix}.png',optimize=True)
+# HTML opens directly, no external libraries. Use an idealized continuous arc or a native-like tick ring.
+html='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apogee GRUB preview</title><style>body{background:#141414;color:#ddd;font:14px monospace;margin:24px auto;max-width:1080px;padding:0 16px}svg{width:100%;height:auto;display:block;background:#000}button,input{accent-color:#b99a59}button{background:#17140f;border:1px solid #776343;color:#e7cb90;padding:8px 12px;font:inherit;cursor:pointer}section{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0}.menu-row{cursor:pointer}small{color:#aaa}</style><body>'''+refpath.read_text()+'''<section><button id="restart">Restart 5 s</button><button id="pause">Pause</button><label>Remaining <input id="time" type="range" min="0" max="5" step="1" value="5"></label><label><input type="checkbox" id="native">Native-style dots</label><span id="status">Preview only</span></section><small>Arrow keys select; Enter simulates boot. Selection stops the countdown. No real boot action.</small><script>const svg=document.querySelector('svg'),ns='http://www.w3.org/2000/svg',arc=document.querySelector('#countdown-arc'),num=document.querySelector('#countdown-number'),rows=[...document.querySelectorAll('.menu-row')],time=document.querySelector('#time'),native=document.querySelector('#native'),status=document.querySelector('#status'),pause=document.querySelector('#pause');let selected=0,remaining=5,running=false,start=0;const dots=document.createElementNS(ns,'g');dots.setAttribute('transform','translate(142 177)');arc.parentNode.insertBefore(dots,arc);for(let i=0;i<100;i++){const a=i*Math.PI*2/100-Math.PI/2,p=document.createElementNS(ns,'path');p.setAttribute('d','M0 -1.2L1.2 0L0 1.2L-1.2 0Z');p.setAttribute('transform',`translate(${102*Math.cos(a)} ${102*Math.sin(a)})`);p.setAttribute('fill','#b99a59');dots.append(p)}function draw(){let f=remaining/5,a=f*2*Math.PI-Math.PI/2;arc.setAttribute('d',f===1?'M0 -102 A102 102 0 1 1 0 102 A102 102 0 1 1 0 -102':f===0?'':`M0 -102 A102 102 0 ${f>.5?1:0} 1 ${102*Math.cos(a)} ${102*Math.sin(a)}`);arc.style.display=native.checked?'none':'';dots.style.display=native.checked?'':'none';[...dots.children].forEach((p,i)=>p.style.display=i<Math.round(f*100)?'':'none');num.textContent=String(remaining).padStart(2,'0');time.value=remaining;rows.forEach((r,i)=>{r.querySelector('.active').style.display=i===selected?'':'none';r.querySelector('.inactive').style.display=i===selected?'none':'';r.querySelector('.row-label').setAttribute('fill',i===selected?'#e7cb90':'#929292');r.querySelector('.row-index').setAttribute('fill',i===selected?'#b99a59':'#666')});pause.textContent=running?'Pause':'Resume'}function stop(){running=false;draw()}function select(i){selected=(i+rows.length)%rows.length;stop();status.textContent='Countdown stopped by selection'}rows.forEach((r,i)=>r.addEventListener('click',()=>select(i)));document.querySelector('#restart').onclick=()=>{remaining=5;selected=0;start=performance.now();running=true;status.textContent='Countdown running';draw()};pause.onclick=()=>{if(running)stop();else if(remaining>0){start=performance.now()-(5-remaining)*1000;running=true;draw()}};time.oninput=()=>{remaining=+time.value;stop()};native.onchange=draw;document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='BUTTON')return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();select(selected+(e.key==='ArrowDown'?1:-1))}else if(e.key==='Enter'){stop();status.textContent='Simulated boot: '+rows[selected].querySelector('.row-label').textContent}});function tick(now){if(running){remaining=Math.max(0,5-Math.floor((now-start)/1000));if(!remaining){running=false;status.textContent='Simulated automatic boot'}draw()}requestAnimationFrame(tick)}draw();requestAnimationFrame(tick)</script></body></html>'''
+(P/'preview.html').write_text(html)

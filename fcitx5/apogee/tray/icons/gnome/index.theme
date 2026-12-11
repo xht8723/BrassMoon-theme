@@ -1,0 +1,16 @@
+[Icon Theme]
+Name=Fcitx startup indicators
+Inherits=hicolor
+Directories=44x44/status,scalable/status
+
+[44x44/status]
+Size=44
+Type=Fixed
+Context=Status
+
+[scalable/status]
+Size=32
+Type=Scalable
+MinSize=8
+MaxSize=512
+Context=Status

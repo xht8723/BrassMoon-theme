@@ -1,0 +1,10 @@
+#!/usr/bin/bash
+set -eu
+config_dir=$(dirname -- "$(realpath -- "$0")")
+runtime_dir=${XDG_RUNTIME_DIR:?}
+if [[ ${XDG_SESSION_TYPE:-} != x11 || -z ${DISPLAY:-} ]]; then
+    exit 0
+fi
+export GDK_BACKEND=x11 GDK_SCALE=1 PYTHONDONTWRITEBYTECODE=1
+exec /usr/bin/flock --nonblock --no-fork "$runtime_dir/apogee-telemetry.lock" \
+    /usr/bin/python3 "$config_dir/widget.py"

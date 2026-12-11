@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Discord
+Comment=Open Discord
+Exec=/usr/bin/discord --url -- %u
+Icon=discord
+Terminal=false
+StartupNotify=false

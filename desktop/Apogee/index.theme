@@ -1,0 +1,6 @@
+[X-GNOME-Metatheme]
+Name=Apogee
+Type=X-GNOME-Metatheme
+Comment=Graphite surfaces and brass instrument details
+GtkTheme=Apogee
+Xfwm4Theme=Apogee

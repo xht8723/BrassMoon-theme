@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Lock after 20 minutes or when the display turns off
+Exec=/usr/lib/brassmoon-power/display-lock
+OnlyShowIn=XFCE;
+Terminal=false
+StartupNotify=false

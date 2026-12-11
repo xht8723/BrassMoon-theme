@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Apogee Telemetry
+Exec=/usr/lib/brassmoon-telemetry/start
+OnlyShowIn=XFCE;
+Terminal=false
+StartupNotify=false

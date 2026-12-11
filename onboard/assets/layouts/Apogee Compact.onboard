@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='utf-8'?>
+<keyboard id="Apogee Compact" format="3.2" section="user" summary="Apogee Compact keyboard">
+  <!--Based on Onboard Compact, © 2011–2014 marmuta and © 2013 Francesco Fumanti. GPL-3.0-or-later.-->
+  <include file="key_defs.xml" />
+  <box border="3.25" spacing="1.5" orientation="vertical">
+    <panel filename="Apogee-Alpha.svg" scan_priority="1">
+      <include file="word_suggestions.xml" />
+    </panel>
+    <box spacing="1.5">
+      <box spacing="2">
+        <panel>
+          <panel layer="alpha" filename="Apogee-Alpha.svg">
+            <key group="alphanumeric" id="AB01" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AE02" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AE03" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AD09" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AE01" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AE06" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AE07" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AE04" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AE05" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AD03" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AD02" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AD01" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AE09" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AD07" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AD06" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AD05" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AD04" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AB10" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AC11" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AC10" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="TLDE" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="LSGT" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="BKSL" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AD10" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AD11" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AD12" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AB08" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AE11" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AE10" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AE12" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AC04" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AC05" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AC06" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AC07" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AB09" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AC01" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AC02" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AC03" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AB05" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AB04" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AE08" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AB06" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AC08" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AC09" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AB03" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AB02" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AD08" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="alphanumeric" id="AB07" label_x_align="0.5" label_y_align="0.5" label_margin="1.5,2.13" />
+            <key group="apogee-text-CAPS" id="CAPS" label_x_align="0.5" label_y_align="0.5" label_margin="1.2,2.9" label="Caps" image="" />
+            <key group="apogee-glyph-LFSH" id="LFSH" label_x_align="0.5" label_y_align="0.5" image="apogee-LFSH.svg" label="" label_margin="0.45" />
+            <key group="apogee-glyph-LFSH" id="RTSH" label_x_align="0.5" label_y_align="0.5" image="apogee-LFSH.svg" label="" label_margin="0.45" />
+            <key group="apogee-text-LCTL" id="LCTL" label_x_align="0.5" label_y_align="0.5" label_margin="1.2,2.9" />
+            <key group="apogee-text-LALT" id="LALT" label_x_align="0.5" label_y_align="0.5" label_margin="1.2,2.9" />
+            <key group="apogee-text-RALT" id="RALT" label_x_align="0.5" label_y_align="0.5" label_margin="1.2,2.9" />
+            <key group="apogee-glyph-LWIN" id="LWIN" label_x_align="0.5" label_y_align="0.5" image="apogee-LWIN.svg" label="" label_margin="0.45" />
+            <key group="apogee-glyph-SPCE" id="SPCE" label_x_align="0.5" label_y_align="0.5" image="apogee-SPCE.svg" label="" label_margin="0.45" />
+            <key group="apogee-text-DELE" id="DELE.next-to-backspace" label_x_align="0.5" label_y_align="0.5" label_margin="1.2,2.9" label="Del" image="" />
+            <key group="apogee-glyph-BKSP" id="BKSP" label_x_align="0.5" label_y_align="0.5" image="apogee-BKSP.svg" label="" label_margin="0.45" />
+            <key group="apogee-text-TAB" id="TAB" label_x_align="0.5" label_y_align="0.5" label_margin="1.2,2.9" label="Tab" image="" />
+            <key group="apogee-glyph-RTRN" id="RTRN" label_x_align="0.78" label_y_align="0.5" image="apogee-RTRN.svg" label="" label_margin="1,10.0" />
+            <key group="apogee-glyph-LEFT" id="LEFT" label_x_align="0.5" label_y_align="0.5" image="apogee-LEFT.svg" label="" label_margin="0.45" />
+            <key group="apogee-glyph-RGHT" id="RGHT" label_x_align="0.5" label_y_align="0.5" image="apogee-RGHT.svg" label="" label_margin="0.45" />
+            <key group="apogee-glyph-UP" id="UP" label_x_align="0.5" label_y_align="0.5" image="apogee-UP.svg" label="" label_margin="0.45" />
+            <key group="apogee-glyph-DOWN" id="DOWN" label_x_align="0.5" label_y_align="0.5" image="apogee-DOWN.svg" label="" label_margin="0.45" />
+          </panel>
+          <panel layer="numbers" filename="Apogee-Numbers.svg" border="2">
+            <key group="keypadmisc" id="NMLK" scan_priority="2" />
+            <key group="keypadmisc" id="KPDL" scan_priority="2" />
+            <key group="keypadmisc" id="KPEN" scan_priority="2" />
+            <key group="keypadnumber" id="KP0" scan_priority="2" />
+            <key group="keypadnumber" id="KP1" scan_priority="2" />
+            <key group="keypadnumber" id="KP2" scan_priority="2" />
+            <key group="keypadnumber" id="KP3" scan_priority="2" />
+            <key group="keypadnumber" id="KP4" scan_priority="2" />
+            <key group="keypadnumber" id="KP5" scan_priority="2" />
+            <key group="keypadnumber" id="KP6" scan_priority="2" />
+            <key group="keypadnumber" id="KP7" scan_priority="2" />
+            <key group="keypadnumber" id="KP8" scan_priority="2" />
+            <key group="keypadnumber" id="KP9" scan_priority="2" />
+            <key group="keypadoperators" id="KPSU" scan_priority="2" />
+            <key group="keypadoperators" id="KPDV" scan_priority="2" />
+            <key group="keypadoperators" id="KPAD" scan_priority="2" />
+            <key group="keypadoperators" id="KPMU" scan_priority="2" />
+            <key group="directions" id="LEFT" scan_priority="1" />
+            <key group="directions" id="RGHT" scan_priority="1" />
+            <key group="directions" id="UP" scan_priority="1" />
+            <key group="directions" id="DOWN" scan_priority="1" />
+            <key group="editing" id="INS" />
+            <key group="editing" id="DELE" label="Del" image="" />
+            <key group="editing" id="HOME" />
+            <key group="editing" id="END" />
+            <key group="editing" id="PGUP" />
+            <key group="editing" id="PGDN" />
+            <key group="bottomrow" id="ESC" />
+            <key group="fkeys" id="F1.rows_of_six" />
+            <key group="fkeys" id="F2.rows_of_six" />
+            <key group="fkeys" id="F3.rows_of_six" />
+            <key group="fkeys" id="F4.rows_of_six" />
+            <key group="fkeys" id="F5.rows_of_six" />
+            <key group="fkeys" id="F6.rows_of_six" />
+            <key group="fkeys" id="F7.rows_of_six" />
+            <key group="fkeys" id="F8.rows_of_six" />
+            <key group="fkeys" id="F9.rows_of_six" />
+            <key group="fkeys" id="F12.rows_of_six" />
+            <key group="fkeys" id="F10.rows_of_six" />
+            <key group="fkeys" id="F11.rows_of_six" />
+            <key group="editing" id="Prnt" scan_priority="1" />
+            <key group="editing" id="Pause" scan_priority="1" />
+            <key group="editing" id="Scroll" scan_priority="1" />
+          </panel>
+          <panel layer="utils" filename="Apogee-Utils.svg" border="2">
+            <key group="snippets" id="m0" />
+            <key group="snippets" id="m1" />
+            <key group="snippets" id="m2" />
+            <key group="snippets" id="m3" />
+            <key group="snippets" id="m4" />
+            <key group="snippets" id="m5" />
+            <key group="snippets" id="m6" />
+            <key group="snippets" id="m7" />
+            <key group="snippets" id="m8" />
+            <key group="snippets" id="m9" />
+            <key group="snippets" id="m10" />
+            <key group="snippets" id="m11" />
+            <key group="snippets" id="m12" />
+            <key group="snippets" id="m13" />
+            <key group="snippets" id="m14" />
+            <key group="snippets" id="m15" />
+            <key group="bottomrow" id="quit" scan_priority="1" />
+            <key group="bottomrow" id="settings" scan_priority="1" />
+          </panel>
+        </panel>
+      </box>
+      <panel id="click" filename="Apogee-Alpha.svg">
+        <key group="click" id="middleclick" />
+        <key group="click" id="secondaryclick" />
+        <key group="click" id="doubleclick" />
+        <key group="click" id="dragclick" />
+        <key group="click" id="hoverclick.bottom-row" unlatch_layer="false" />
+      </panel>
+      <panel id="paneswitch" filename="Apogee-Alpha.svg">
+        <box compact="true" orientation="vertical">
+          <panel group="nowordlist">
+            <key group="apogee-glyph-hide" id="hide" label_x_align="0.5" label_y_align="0.5" image="apogee-hide.svg" label="" label_margin="0.45" />
+            <box orientation="vertical">
+              <box orientation="horizontal" expand="false">
+                <key group="apogee-glyph-showclick" id="showclick" label_x_align="0.5" label_y_align="0.5" image="apogee-showclick.svg" label="" label_margin="0" />
+                <key group="apogee-glyph-move" id="move" label_x_align="0.5" label_y_align="0.5" image="apogee-move.svg" label="" label_margin="0" />
+              </box>
+              <key group="apogee-text-layer0" id="layer0" show_active="true" scan_priority="3" label_x_align="0.5" label_y_align="0.5" label_margin="1.2,2.9" />
+              <key group="apogee-text-layer1" id="layer1" scan_priority="3" label_x_align="0.5" label_y_align="0.5" label_margin="1.2,2.9" />
+              <key group="apogee-glyph-layer2" id="layer2" scan_priority="3" label_x_align="0.5" label_y_align="0.5" image="apogee-layer2.svg" label="" label_margin="0.45" />
+            </box>
+          </panel>
+          <panel group="wordlist">
+            <box orientation="vertical">
+              <key group="apogee-glyph-move" id="move" svg_id="move.wordlist" expand="false" label_margin="0" label_x_align="0.5" label_y_align="0.5" image="apogee-move.svg" label="" />
+              <key group="apogee-glyph-showclick" id="showclick" svg_id="showclick.wordlist" label_margin="0" expand="false" label_x_align="0.5" label_y_align="0.5" image="apogee-showclick.svg" label="" />
+              <key group="apogee-text-layer0" id="layer0" show_active="true" svg_id="layer0.wordlist" scan_priority="3" label_x_align="0.5" label_y_align="0.5" label_margin="1.2,2.9" />
+              <key group="apogee-text-layer1" id="layer1" svg_id="layer1.wordlist" scan_priority="3" label_x_align="0.5" label_y_align="0.5" label_margin="1.2,2.9" />
+              <key group="apogee-glyph-layer2" id="layer2" svg_id="layer2.wordlist" scan_priority="3" label_x_align="0.5" label_y_align="0.5" image="apogee-layer2.svg" label="" label_margin="0.45" />
+            </box>
+          </panel>
+        </box>
+      </panel>
+    </box>
+  </box>
+</keyboard>

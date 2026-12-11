@@ -1,0 +1,13 @@
+/dist/
+/src/
+/pkg/
+*.pkg.tar.*
+*.src.tar.*
+/lockscreen/arch/src/
+/lockscreen/arch/pkg/
+/lockscreen/arch/xfce4-screensaver-*.tar.xz
+__pycache__/
+*.py[cod]
+*~
+/artwork/tycho-site/.venv/
+/artwork/tycho-site/node_modules/

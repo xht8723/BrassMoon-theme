@@ -1,0 +1,135 @@
+# Apogee native GRUB theme, 2160x1440.
+title-text: ""
+desktop-color: "#000000"
+desktop-image: "background.png"
+desktop-image-scale-method: "stretch"
+terminal-font: "GNU Unifont Regular 16"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "20"
+
+# Match the native canvas at 2160x1440 and keep controls visible at fallback modes.
+
+# Pixel-aligned overlay for the Surface panel. The number also works in smaller GOP modes.
++ canvas {
+    width = 100%
+    height = 600%-7510
+    + progress_bar {
+        id = "__timeout__"
+        left = 805
+        top = 549
+        width = 219
+        height = 492
+        bar_style = "countdown-arc/empty_*.png"
+        highlight_style = "countdown-arc/4_*.png"
+    }
+    + progress_bar {
+        id = "__timeout__"
+        left = 326
+        top = 1003
+        width = 807
+        height = 117
+        bar_style = "countdown-arc/empty_*.png"
+        highlight_style = "countdown-arc/3_*.png"
+    }
+    + progress_bar {
+        id = "__timeout__"
+        left = 156
+        top = 549
+        width = 438
+        height = 492
+        bar_style = "countdown-arc/empty_*.png"
+        highlight_style = "countdown-arc/2_*.png"
+    }
+    + progress_bar {
+        id = "__timeout__"
+        left = 176
+        top = 264
+        width = 1960
+        height = 319
+        bar_style = "countdown-arc/empty_*.png"
+        highlight_style = "countdown-arc/1_*.png"
+    }
+    + progress_bar {
+        id = "__timeout__"
+        left = 156
+        top = 264
+        width = 824
+        height = 856
+        bar_style = "countdown-arc/0_*.png"
+        highlight_style = "countdown-arc/empty_*.png"
+    }
+}
+
++ progress_bar {
+    id = "__timeout__"
+    left = 26%-33
+    top = 71%-19
+    width = 400
+    height = 64
+    bar_style = "seconds/clear_*.png"
+    highlight_style = "seconds/01_*.png"
+}
+
++ progress_bar {
+    id = "__timeout__"
+    left = 26%-33
+    top = 71%-19
+    width = 400
+    height = 64
+    bar_style = "seconds/clear_*.png"
+    highlight_style = "seconds/02_*.png"
+}
+
++ progress_bar {
+    id = "__timeout__"
+    left = 26%-33
+    top = 71%-19
+    width = 400
+    height = 64
+    bar_style = "seconds/clear_*.png"
+    highlight_style = "seconds/03_*.png"
+}
+
++ progress_bar {
+    id = "__timeout__"
+    left = 26%-33
+    top = 71%-19
+    width = 400
+    height = 64
+    bar_style = "seconds/clear_*.png"
+    highlight_style = "seconds/04_*.png"
+}
+
++ progress_bar {
+    id = "__timeout__"
+    left = 26%-33
+    top = 71%-19
+    width = 400
+    height = 64
+    bar_style = "seconds/05_*.png"
+    highlight_style = "seconds/clear_*.png"
+}
+
++ boot_menu {
+    left = 61%-145
+    top = 38%-3
+    width = 29%+210
+    height = 20%+261
+    # Height excludes the 32 px top and bottom artwork.
+    item_height = 80
+    item_spacing = 108
+    item_padding = 0
+    item_icon_space = 0
+    icon_width = 288
+    icon_height = 52
+    item_font = "GNU Unifont Regular 16"
+    selected_item_font = "GNU Unifont Regular 16"
+    item_color = "#060606"
+    selected_item_color = "#16130d"
+    item_pixmap_style = "item_*.png"
+    selected_item_pixmap_style = "select_*.png"
+    scrollbar = false
+}

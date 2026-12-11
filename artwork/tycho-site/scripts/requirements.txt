@@ -1,0 +1,2 @@
+rasterio==1.5.2
+contourpy==1.4.0

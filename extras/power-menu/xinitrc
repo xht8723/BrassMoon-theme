@@ -1,0 +1,7 @@
+#!/bin/sh
+# Let the distribution run its usual Xfce startup, using the menu extension.
+if [ -z "${XFCE4_SESSION_COMPOSITOR:-}" ] && [ -x "/usr/lib/brassmoon-power/xfce4-session" ]; then
+    PATH="/usr/lib/brassmoon-power:$PATH"
+    export PATH
+fi
+exec /bin/sh /etc/xdg/xfce4/xinitrc "$@"

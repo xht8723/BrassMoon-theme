@@ -1,0 +1,16 @@
+# Credits and licenses
+
+Copyright 2026 yakoto and the BrassMoon contributors. The original BrassMoon code, documentation and artwork are licensed under Apache License 2.0. This includes the original visual design and its rendered outputs. Third-party works and adaptations identified below retain their own terms. [Apache License 2.0](LICENSE)
+
+| Material | Source and terms |
+| --- | --- |
+| Tycho topography | The underlying SLDEM2015 elevation data combine LRO Lunar Orbiter Laser Altimeter and SELENE/Kaguya Terrain Camera measurements. Please cite Barker et al. (2016), *Icarus* 273, 346–355, when using the dataset. The local projection, source tile and sampling information are recorded with the artwork. [Terrain metadata](artwork/tycho-site/data/tycho.json) · [NASA product documentation](https://pgda.gsfc.nasa.gov/products/54) · [Original paper](https://doi.org/10.1016/j.icarus.2015.07.039) |
+| Instrument Serif and IBM Plex Mono | Instrument Serif is by the Instrument Serif Project Authors. IBM Plex Mono is by IBM Corp., with “Plex” reserved as a font name. Both ship under the SIL Open Font License 1.1. The greeter and the original Tycho site include the font files and notices. [Instrument Serif license](greeter/apogee/assets/fonts/instrumentserif-LICENSE.txt) · [IBM Plex Mono license](greeter/apogee/assets/fonts/ibmplexmono-LICENSE.txt) |
+| Xfce screensaver and panel entries | The native locker builds a modified Xfce screensaver 4.20.2 under GPL-2.0-or-later. The Xfce-derived terminal, browser, file manager and application finder launcher presets also retain their upstream terms. The locker recipe pins the upstream archive and includes the local source changes. [Locker recipe](lockscreen/arch/PKGBUILD) · [GPL text](licenses/GPL-2.0-or-later.txt) |
+| Fcitx 5 | The desktop launcher and D-Bus activation entries adapt the Fcitx project’s metadata to start the themed wrapper. Their upstream terms apply alongside the Apache-licensed original skin. [Fcitx 5 source](https://github.com/fcitx/fcitx5/tree/5.1.25) · [LGPL-2.1-or-later text](licenses/LGPL-2.1-or-later.txt) |
+| Onboard | The compact keyboard layout and upstream-derived assets and integration files are based on Onboard and retain GPL-3.0-or-later. The geometry SVGs and service entry identify their origins in the files. [Layout sources](onboard/assets/layouts/) · [GPL text](licenses/GPL-3.0-or-later.txt) |
+| X11 video underlay | The underlay derives from David Reveman’s xwinwrap, copyright Novell, with changes by the upstream contributors. The BrassMoon version parents the video window to the root and asks Xfwm to keep it composited. Keep the original copyright and permission notice with redistributions. [Pinned upstream source](https://github.com/takase1121/xwinwrap/blob/539fc47e1dcb001bac7b2697924bb75e98bbb77c/xwinwrap.c) · [Notice](licenses/xwinwrap.txt) |
+
+The GTK base theme, Papirus and hicolor fallback icons, Noto CJK fonts and JetBrainsMono Nerd Font are supplied by the system. Application names and marks identify their respective products.
+
+The original Tycho site includes its terrain generators. The GRUB, Plymouth and telemetry handoffs preserve the design references that preceded the final implementation. The desktop wallpaper is distributed as the final video render. [Editable artwork](artwork/)
