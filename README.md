@@ -1,16 +1,18 @@
-# BrassMoon
+# BrassMoon-theme
 
 BrassMoon is a lunar theme collection for Arch Linux and Xfce. The boot menu uses an orbital countdown, Plymouth animates a moon against black, and the login screen and desktop share contour lines drawn from elevation data around Tycho Crater. The desktop leaves the terrain visible behind brass-edged controls and a small instrument panel.
 
 ![Frame from the shipped desktop wallpaper, with Tycho’s contours, survey markers and corner marks](docs/tycho-wallpaper.webp)
 
-**BrassMoon** is the collection and package name. **Apogee** is the name to select in most theme pickers. Each component can be installed for the part of the system you want to theme.
+**BrassMoon** is the theme collection, and **BrassMoon-theme** is its source repository. **Apogee** is the name to select in most theme pickers. Each component can be installed for the part of the system you want to theme.
 
 [Install the desktop](#install-the-desktop) · [Choose components](#choose-components) · [Boot and login](#boot-login-and-lock-screen) · [Customize the artwork](#customize-the-artwork) · [License](#license)
 
 ## Try the artwork
 
 From a checkout, play the actual desktop loop with `mpv --no-audio wallpaper/apogee-tycho.mp4`. Press **q** to close it. The desktop loop is 32 seconds of H.264 at 2160 × 1440 and 30 fps. The greeter uses a separate 28.8-second VP8 WebM at the same resolution and frame rate. Its baked markers line up with the live login panel. The locker reads that same WebM from the installed greeter.
+
+For editable versions of both videos, open the [wallpaper SVG](artwork/video/wallpaper.svg) or the [greeter background SVG](artwork/video/greeter.svg). Both include the paths and textures. You can export an edited scene to PNG, MP4 or WebM, or rebuild the greeter using its original WebKit/Cairo drawing passes. [Conversion guide](artwork/video/README.md)
 
 For an interactive look at the original design, open `artwork/tycho-site/index.html` locally in a browser. It runs offline and simulates a sign-in with a placeholder key field. The packaged greeter authenticates through LightDM.
 
@@ -24,7 +26,7 @@ The reference machine is a Surface Pro 3 with 4 GB RAM, Intel HD Graphics 4400 a
    sudo pacman -S --needed base-devel
    ```
 
-2. Run the build as your ordinary user. The root recipe builds eleven local packages, including the optional compiled X11 helpers. `-s` lets makepkg ask pacman for missing build dependencies. The matching locker has a separate recipe.
+2. Run the build as your ordinary user. The root recipe builds twelve local packages, including the optional compiled X11 helpers. `-s` lets makepkg ask pacman for missing build dependencies. The matching locker has a separate recipe.
 
    ```sh
    makepkg -s
@@ -50,6 +52,7 @@ Use `pacman -U` with the package files you want. If a component depends on anoth
 
 | Package | What it provides | Where to enable it |
 | --- | --- | --- |
+| `brassmoon-artwork` | Editable SVGs, original Tycho artwork and video conversion tools | Open the sources in `/usr/share/brassmoon/artwork/` |
 | `brassmoon-desktop` | GTK 3/4 controls, Xfwm frames, panel and application-menu styles | Xfce Appearance and Window Manager |
 | `brassmoon-icons` | Scalable, symbolic and raster icons for applications, panels, tray and power actions | Xfce Appearance → Icons |
 | `brassmoon-wallpaper` | The desktop MP4 at `/usr/share/backgrounds/brassmoon/apogee-tycho.mp4` | A video wallpaper player of your choice |
@@ -113,7 +116,8 @@ Run the selector as the desktop user. Apply it at a planned sign-in and LightDM 
 | Widget position, live labels or sensor readings | [Widget geometry and drawing](telemetry/apogee-telemetry/widget.py) and [sensor readers](telemetry/apogee-telemetry/readings.py) |
 | Boot animation or menu layout | [Plymouth script and sprites](plymouth/apogee/) and [GRUB theme files](grub/apogee-arc/) |
 | Live greeter UI or lock controls | [Greeter source](greeter/apogee/) and [editable locker overlay](lockscreen/source/). After editing the locker, run `lockscreen/refresh-overlay` before rebuilding its package. |
-| Terrain, contour generation or the original interactive scene | [Tycho site and generation instructions](artwork/tycho-site/README.md). The shipped desktop MP4 is the final render. The original site and early design references document the artwork. The exact final wallpaper render project is unavailable. |
+| Desktop wallpaper or greeter background video | [Editable scenes and conversion instructions](artwork/video/README.md). To reproduce the production greeter drawing passes, use the [native greeter bake](artwork/video/greeter-bake/). |
+| Terrain data and the interactive design before video rendering | [Original SVG-generating site and instructions](artwork/tycho-site/README.md). |
 
 | Background | Surface | Borders | Accent | Active |
 | --- | --- | --- | --- | --- |
@@ -137,9 +141,9 @@ The root recipe reads assets directly from the checkout. Keep the directory stru
 
 ```sh
 mkdir -p dist
-git archive --format=tar.gz --prefix=BrassMoon-0.1.0/ \
-    --output=dist/BrassMoon-0.1.0-source.tar.gz HEAD
-(cd dist && sha256sum BrassMoon-0.1.0-source.tar.gz > SHA256SUMS)
+git archive --format=tar.gz --prefix=BrassMoon-theme-0.1.0/ \
+    --output=dist/BrassMoon-theme-0.1.0-source.tar.gz HEAD
+(cd dist && sha256sum BrassMoon-theme-0.1.0-source.tar.gz > SHA256SUMS)
 ```
 
 For binary releases, build from the same revision in a clean Arch build environment and publish the selected package files alongside the corresponding source. The session package also requires its pinned upstream Xfce source, identified by URL and SHA-256 in the recipe. Keep source archives, built packages and checksum files under `dist/` or attach them to the release.

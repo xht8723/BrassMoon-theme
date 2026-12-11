@@ -1,6 +1,6 @@
 # Build from the BrassMoon checkout. Every package can be installed independently.
 pkgbase=brassmoon
-pkgname=(brassmoon-desktop brassmoon-icons brassmoon-fcitx5 brassmoon-onboard
+pkgname=(brassmoon-artwork brassmoon-desktop brassmoon-icons brassmoon-fcitx5 brassmoon-onboard
          brassmoon-wallpaper brassmoon-wallpaper-x11 brassmoon-telemetry
          brassmoon-grub brassmoon-plymouth brassmoon-greeter brassmoon-power)
 pkgver=0.1.0
@@ -23,6 +23,26 @@ _preset() {
 _notice() {
     install -Dm644 "$startdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     install -Dm644 "$startdir/CREDITS.md" "$pkgdir/usr/share/licenses/$pkgname/CREDITS.md"
+}
+
+package_brassmoon-artwork() {
+    _notice
+    pkgdesc='Editable BrassMoon SVGs, original Tycho site and video conversion sources'
+    arch=(any)
+    license=(Apache-2.0 OFL-1.1)
+    optdepends=('python: video exporters' 'chromium: standalone SVG rendering' 'ffmpeg: video encoding'
+                'python-cairo: native greeter compositor' 'python-gobject: native greeter compositor'
+                'webkit2gtk-4.1: original greeter drawing engine' 'librsvg: native contour rasterization'
+                'xorg-server-xvfb: private X11 bake display' 'xorg-xauth: private X11 bake display')
+    local dest="$pkgdir/usr/share/brassmoon/artwork"
+    install -d "$dest"
+    cd "$startdir/artwork"
+    cp -dR --preserve=mode,timestamps --parents -- \
+        grub/{build_assets.py,layout.json,preview.html,reference.png,svg} plymouth/*.svg \
+        telemetry/{layout.json,preview.html,reference.png,reference.svg,transparent.svg} \
+        tycho-site/{README.md,*.html,*.css,*.js,assets,data} tycho-site/scripts/*.{cjs,js,json,py,txt} \
+        video/{README.md,wallpaper.svg,greeter.svg,render.py} video/greeter-bake/*.{html,css,js,py} "$dest"
+    install -m644 tycho-site/assets/fonts/*-LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/"
 }
 
 package_brassmoon-desktop() {

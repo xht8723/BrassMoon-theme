@@ -13,4 +13,4 @@ Copyright 2026 yakoto and the BrassMoon contributors. The original BrassMoon cod
 
 The GTK base theme, Papirus and hicolor fallback icons, Noto CJK fonts and JetBrainsMono Nerd Font are supplied by the system. Application names and marks identify their respective products.
 
-The original Tycho site includes its terrain generators. The GRUB, Plymouth and telemetry handoffs preserve the design references that preceded the final implementation. The desktop wallpaper is distributed as the final video render. [Editable artwork](artwork/)
+The original Tycho site includes its terrain generators. The GRUB, Plymouth and telemetry handoffs preserve the design references that preceded the final implementation. The final videos are accompanied by editable standalone SVGs. The native greeter bake uses WebKitGTK, librsvg and Cairo. The greeter SVG also contains IBM Plex Mono and its OFL notice in its metadata. [Video artwork and converters](artwork/video/README.md) [Editable artwork](artwork/)
